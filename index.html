@@ -250,6 +250,112 @@ footer .privacy{display:block;margin-top:6px;font-size:11.5px;opacity:.85}
 .rank-score{flex:none;font-weight:800;font-size:14px;color:var(--amber2)}
 .data-loading,.data-error{color:var(--muted);text-align:center;padding:36px 10px;font-size:14px}
 
+/* ===== 数据后台细化：实验室记录本 ===== */
+.sheet.wide{max-width:880px}
+.data-stamp{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;border:1.5px dashed var(--line);border-radius:12px;padding:10px 14px;margin-bottom:16px;font-size:12.5px;color:var(--muted)}
+.data-stamp b{color:var(--amber2);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.04em}
+.data-grid{grid-template-columns:repeat(4,1fr)}
+@media(max-width:640px){.data-grid{grid-template-columns:repeat(2,1fr)}}
+.data-card{border:1px solid var(--line);background:var(--card)}
+.data-sec{border-top:1.5px solid var(--line);padding-top:16px}
+.data-sec h3{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.data-sec h3 .sec-no{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;font-weight:700;color:var(--amber2);letter-spacing:.06em}
+.data-sec h3 .sec-note{font-size:12px;font-weight:400;color:var(--muted)}
+.plot{border:1px solid var(--line);border-radius:14px;padding:16px 14px 12px;background:
+  repeating-linear-gradient(to bottom,transparent 0 27px,rgba(107,118,144,.10) 27px 28px),var(--card)}
+.plot .chart{border-bottom:1px solid var(--line)}
+.plot-note{font-size:12.5px;color:var(--muted);margin:10px 2px 0;line-height:1.6}
+.plot-note b{color:var(--ink)}
+/* 各站访问量 */
+.site-row{display:grid;grid-template-columns:92px 1fr;gap:6px 12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.site-row:last-of-type{border-bottom:0}
+.site-name{font-weight:700;font-size:14px;line-height:1.35}
+.site-name small{display:block;font-weight:400;font-size:11.5px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.site-bars{display:flex;flex-direction:column;gap:5px;min-width:0}
+.hbar{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.hbar .hbar-tag{flex:none;width:34px}
+.hbar .track{flex:1;min-width:0;height:13px;border-radius:4px;background:var(--chip);overflow:hidden}
+.hbar .fill{height:100%;border-radius:4px;min-width:0}
+.hbar .fill.today{background:var(--amber)}
+.hbar .fill.week{background:var(--navy)}
+@media(prefers-color-scheme:dark){.hbar .fill.week{background:#7fa3d9}}
+.hbar .hbar-val{flex:none;min-width:52px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.hbar .hbar-val small{font-weight:400;color:var(--muted)}
+/* 时段分布 */
+.hour-chart{display:flex;align-items:flex-end;gap:2px;height:150px;border-bottom:1px solid var(--line);padding-top:18px}
+.hour-col{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.hour-bar{width:100%;max-width:18px;border-radius:3px 3px 0 0;background:var(--navy);min-height:2px;position:relative}
+@media(prefers-color-scheme:dark){.hour-bar{background:#7fa3d9}}
+.hour-bar.peak{background:var(--amber)}
+.hour-bar i{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-style:normal;font-size:10.5px;font-weight:700;color:var(--amber2);white-space:nowrap}
+.hour-labels{display:flex;gap:2px;margin-top:6px}
+.hour-labels span{flex:1;min-width:0;text-align:center;font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+/* 互动漏斗 */
+.funnel-row{padding:9px 0;border-bottom:1px dashed var(--line)}
+.funnel-row:last-of-type{border-bottom:0}
+.funnel-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:13.5px}
+.funnel-head b{font-size:14.5px}
+.funnel-head .f-count{font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+@media(prefers-color-scheme:dark){.funnel-head .f-count{color:#f0e6cf}}
+.funnel-head .f-meta{color:var(--muted);font-size:12.5px}
+.funnel-head .f-rate{margin-left:auto;font-weight:700;color:var(--amber2);font-size:12.5px;white-space:nowrap}
+.funnel-track{height:16px;border-radius:5px;background:var(--chip);overflow:hidden;margin-top:6px}
+.funnel-fill{height:100%;border-radius:5px;background:var(--navy);min-width:0}
+@media(prefers-color-scheme:dark){.funnel-fill{background:#7fa3d9}}
+.funnel-row:nth-child(2) .funnel-fill{background:#3d639e}
+.funnel-row:nth-child(3) .funnel-fill{background:#c97f16}
+.funnel-row:nth-child(4) .funnel-fill{background:var(--amber)}
+/* 新老用户 */
+.mix-bar{display:flex;height:22px;border-radius:7px;overflow:hidden;background:var(--chip);margin:4px 0 12px}
+.mix-bar .mix-new{background:var(--amber);min-width:0}
+.mix-bar .mix-old{background:var(--navy);min-width:0}
+@media(prefers-color-scheme:dark){.mix-bar .mix-old{background:#7fa3d9}}
+.mix-bar .mix-unknown{background:var(--muted);min-width:0}
+.mix-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:640px){.mix-grid{grid-template-columns:repeat(2,1fr)}}
+.mix-cell{background:var(--chip);border-radius:12px;padding:11px 12px}
+.mix-cell b{display:block;font-size:20px;line-height:1.2;font-variant-numeric:tabular-nums}
+.mix-cell span{font-size:12px;color:var(--muted)}
+.mix-cell small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+/* 30 天趋势 */
+.trend-svg{width:100%;height:auto;display:block}
+.trend-svg .grid-line{stroke:var(--line);stroke-width:1}
+.trend-svg .axis-text{fill:var(--muted);font-size:11px}
+.trend-svg .view-bar{fill:rgba(224,154,43,.45)}
+.trend-svg .line-act{fill:none;stroke:var(--navy);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+@media(prefers-color-scheme:dark){.trend-svg .line-act{stroke:#7fa3d9}}
+.trend-svg .line-reg{fill:none;stroke:var(--amber2);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.trend-svg .dot-act{fill:var(--navy)}
+@media(prefers-color-scheme:dark){.trend-svg .dot-act{fill:#7fa3d9}}
+.trend-svg .dot-reg{fill:var(--amber2)}
+.legend .lg-view{background:rgba(224,154,43,.55)}
+/* 用户列表 */
+.user-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.user-tools .search{flex:1 1 190px;min-height:42px}
+.user-tools .search input{height:42px}
+.user-tools select{flex:0 1 auto;max-width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:0 14px;min-height:42px;font:inherit;font-size:13.5px;font-weight:600}
+.user-tools .btn-ghost{min-height:42px;white-space:nowrap}
+.user-count{font-size:12.5px;color:var(--muted);margin:4px 2px 8px}
+.user-row{display:flex;gap:11px;padding:12px 4px;border-bottom:1px solid var(--line);align-items:flex-start}
+.user-row:last-child{border-bottom:0}
+.user-row .avatar{width:38px;height:38px;font-size:15px;margin-top:2px}
+.user-main{flex:1;min-width:0}
+.user-name{font-weight:700;font-size:14.5px;word-break:break-word}
+.user-email{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+.user-dates{font-size:12px;color:var(--muted);margin-top:3px;line-height:1.6}
+.user-stats{flex:none;display:flex;gap:6px}
+.user-stats .ustat{background:var(--chip);border-radius:10px;padding:6px 9px;text-align:center;min-width:52px}
+.user-stats .ustat b{display:block;font-size:15px;line-height:1.2;font-variant-numeric:tabular-nums}
+.user-stats .ustat span{font-size:11px;color:var(--muted)}
+@media(max-width:560px){
+  .site-row{grid-template-columns:70px 1fr;gap:6px 9px}
+  .hbar .hbar-val{min-width:44px}
+  .user-row{flex-wrap:wrap}
+  .user-stats{width:100%;padding-left:49px}
+  .user-stats .ustat{flex:1}
+  .plot{padding:14px 10px 10px}
+}
+
 /* ===== UI 细节优化：焦点 / 按钮状态 / 加载空状态 / 移动端 ===== */
 ::selection{background:rgba(224,154,43,.35)}
 button{transition:background-color .15s,color .15s,border-color .15s,opacity .15s,transform .1s}
@@ -1462,78 +1568,385 @@ function openData(){
     $('dataBody').innerHTML = '<div class="data-error">数据加载失败：' + esc(err && err.message ? err.message : '请检查网络') + '</div>';
   });
 }
-function renderData(profiles, allPosts, allComments, allLikes, events){
-  var today = startOfDay(new Date()).getTime();
-  var todayNew = profiles.filter(function(p){ return p.created_at && new Date(p.created_at).getTime() >= today; }).length;
-  var activeToday = {};
-  profiles.forEach(function(p){ if (p.last_seen_at && new Date(p.last_seen_at).getTime() >= today) activeToday[p.id] = 1; });
-  events.forEach(function(e){ if (e.user_id && new Date(e.created_at).getTime() >= today) activeToday[e.user_id] = 1; });
-
-  var days = [];
-  for (var i=6;i>=0;i--) {
-    var d = startOfDay(new Date()); d.setDate(d.getDate() - i);
-    days.push({start:d.getTime(), end:d.getTime() + 86400000,
-      label:(d.getMonth()+1) + '/' + d.getDate(), reg:0, actSet:{}});
+/* 用户列表状态（搜索 / 排序在前端完成，数据来自 admin_stats） */
+var dataUsersCache = [];
+var dataUserQuery = '';
+var dataUserSort = 'last';
+var dataUserDir = -1; // -1 降序，1 升序
+function fmtPct(num, den){
+  if (!den) return '—';
+  var v = num / den * 100;
+  return (v >= 100 ? Math.round(v) : Math.round(v * 10) / 10) + '%';
+}
+function renderUserList(){
+  var box = $('dataUserList'), countBox = $('dataUserCount');
+  if (!box) return;
+  var q = dataUserQuery.trim().toLowerCase();
+  var list = dataUsersCache.filter(function(u){
+    return !q || (u.nickname || '').toLowerCase().indexOf(q) > -1 ||
+      (u.email || '').toLowerCase().indexOf(q) > -1;
+  });
+  var key = dataUserSort, dir = dataUserDir;
+  list.sort(function(a, b){
+    var r;
+    if (key === 'name') r = String(a.nickname || '').localeCompare(String(b.nickname || ''), 'zh');
+    else if (key === 'created') r = a.createdTs - b.createdTs;
+    else if (key === 'posts') r = a.posts - b.posts;
+    else if (key === 'comments') r = a.comments - b.comments;
+    else if (key === 'received') r = a.received - b.received;
+    else r = a.lastTs - b.lastTs;
+    if (r === 0) r = b.lastTs - a.lastTs;
+    return r * dir;
+  });
+  if (countBox) countBox.textContent = '共 ' + dataUsersCache.length + ' 位注册用户' +
+    (q ? '，搜索到 ' + list.length + ' 位' : '') +
+    (list.length > 100 ? '，先显示前 100 位，搜索可缩小范围' : '');
+  if (!list.length) {
+    box.innerHTML = '<div class="profile-empty">' +
+      (dataUsersCache.length ? '没有匹配的用户，换个昵称或邮箱试试。' : '还没有注册用户。') + '</div>';
+    return;
   }
-  profiles.forEach(function(p){
-    if (!p.created_at) return;
-    var t = new Date(p.created_at).getTime();
-    days.forEach(function(day){ if (t >= day.start && t < day.end) day.reg++; });
-  });
+  box.innerHTML = list.slice(0, 100).map(function(u){
+    return '<div class="user-row">' +
+      '<span class="avatar">' + avatarText(u.nickname) + '</span>' +
+      '<div class="user-main">' +
+        '<div class="user-name">' + esc(u.nickname || '同学') + '</div>' +
+        '<div class="user-email">' + esc(u.email || '（无邮箱记录）') + '</div>' +
+        '<div class="user-dates">注册 ' + (u.created_at ? fmtDate(u.created_at) : '未知') +
+          ' · 最近活跃 ' + (u.lastTs ? timeAgo(new Date(u.lastTs).toISOString()) : '暂无记录') + '</div>' +
+      '</div>' +
+      '<div class="user-stats">' +
+        '<div class="ustat"><b>' + u.posts + '</b><span>发帖</span></div>' +
+        '<div class="ustat"><b>' + u.comments + '</b><span>评论</span></div>' +
+        '<div class="ustat"><b>' + u.received + '</b><span>获赞</span></div>' +
+      '</div></div>';
+  }).join('');
+}
+function renderData(profiles, allPosts, allComments, allLikes, events){
+  var now = new Date();
+  var today = startOfDay(now).getTime();
+  var sevenStart = today - 6 * 86400000;
+  var thirtyStart = today - 29 * 86400000;
+  function tOf(iso){ var t = iso ? new Date(iso).getTime() : 0; return isNaN(t) ? 0 : t; }
+
+  var todayNew = profiles.filter(function(p){ return tOf(p.created_at) >= today; }).length;
+  var activeToday = {};
+  profiles.forEach(function(p){ if (tOf(p.last_seen_at) >= today) activeToday[p.id] = 1; });
+  events.forEach(function(e){ if (e.user_id && tOf(e.created_at) >= today) activeToday[e.user_id] = 1; });
+  var activeTodayCount = Object.keys(activeToday).length;
+
+  /* ---- 1）各站访问量：page_view 按 target_id 分站 ---- */
+  var SITES = [
+    {id:'main', name:'主站'}, {id:'onebox', name:'工具箱'}, {id:'tupu', name:'中小学学习'},
+    {id:'play', name:'娱乐实验台'}, {id:'media', name:'快闪'}
+  ];
+  var siteStat = {}, otherSite = {today:0, week:0};
+  SITES.forEach(function(s){ siteStat[s.id] = {today:0, week:0}; });
+  var viewsToday = 0, viewsWeek = 0;
   events.forEach(function(e){
-    if (!e.user_id) return;
-    var t = new Date(e.created_at).getTime();
-    days.forEach(function(day){ if (t >= day.start && t < day.end) day.actSet[e.user_id] = 1; });
+    if (e.type !== 'page_view') return;
+    var t = tOf(e.created_at);
+    var bucket = siteStat[String(e.target_id || '').toLowerCase()] || otherSite;
+    if (t >= today) { bucket.today++; viewsToday++; }
+    if (t >= sevenStart) { bucket.week++; viewsWeek++; }
   });
-  days.forEach(function(day){ day.act = Object.keys(day.actSet).length; });
+  var siteRows = SITES.map(function(s){
+    return {name:s.name, sub:s.id, today:siteStat[s.id].today, week:siteStat[s.id].week};
+  });
+  if (otherSite.today > 0 || otherSite.week > 0) {
+    siteRows.push({name:'其他页面', sub:'other', today:otherSite.today, week:otherSite.week});
+  }
+  var siteMax = 1;
+  siteRows.forEach(function(r){ siteMax = Math.max(siteMax, r.today, r.week); });
+  var siteHtml = siteRows.map(function(r){
+    return '<div class="site-row"><div class="site-name">' + esc(r.name) + '<small>' + esc(r.sub) + '</small></div>' +
+      '<div class="site-bars">' +
+        '<div class="hbar"><span class="hbar-tag">今日</span><div class="track"><div class="fill today" style="width:' +
+          Math.round(r.today / siteMax * 100) + '%"></div></div>' +
+          '<span class="hbar-val">' + r.today + ' <small>次</small></span></div>' +
+        '<div class="hbar"><span class="hbar-tag">近7天</span><div class="track"><div class="fill week" style="width:' +
+          Math.round(r.week / siteMax * 100) + '%"></div></div>' +
+          '<span class="hbar-val">' + r.week + ' <small>次 · ' + fmtPct(r.week, viewsWeek) + '</small></span></div>' +
+      '</div></div>';
+  }).join('');
+
+  /* ---- 2）今日时段活跃分布（0–23 时，事件次数） ---- */
+  var hours = [], hourUsers = [];
+  for (var h = 0; h < 24; h++) { hours.push(0); hourUsers.push({}); }
+  var eventsToday = 0;
+  events.forEach(function(e){
+    var t = tOf(e.created_at);
+    if (t < today) return;
+    var hh = new Date(t).getHours();
+    hours[hh]++; eventsToday++;
+    if (e.user_id) hourUsers[hh][e.user_id] = 1;
+  });
+  var hourMax = Math.max.apply(null, hours.concat([1]));
+  var peakHour = hours.indexOf(Math.max.apply(null, hours));
+  var hourHtml = '<div class="hour-chart" role="img" aria-label="今日 0 到 23 时事件次数分布">' +
+    hours.map(function(c, hh){
+      var isPeak = c > 0 && hh === peakHour;
+      return '<div class="hour-col"><div class="hour-bar' + (isPeak ? ' peak' : '') +
+        '" style="height:' + Math.round(c / hourMax * 100) + '%" title="' + hh + ' 时：' + c +
+        ' 次事件，' + Object.keys(hourUsers[hh]).length + ' 位登录用户">' +
+        (isPeak ? '<i>' + c + '</i>' : '') + '</div></div>';
+    }).join('') + '</div><div class="hour-labels">' +
+    hours.map(function(c, hh){ return '<span>' + (hh % 3 === 0 ? hh : '') + '</span>'; }).join('') + '</div>';
+
+  /* ---- 3）互动漏斗（近 30 天：访问快闪 → 点赞 → 评论 → 发帖） ---- */
+  function funnelStep(label, types, mediaOnly){
+    var count = 0, people = {};
+    events.forEach(function(e){
+      if (tOf(e.created_at) < thirtyStart) return;
+      if (types.indexOf(e.type) === -1) return;
+      if (mediaOnly && String(e.target_id || '').toLowerCase() !== 'media') return;
+      count++;
+      if (e.user_id) people[e.user_id] = 1;
+    });
+    return {label:label, count:count, people:Object.keys(people).length};
+  }
+  var funnel = [
+    funnelStep('访问快闪', ['page_view'], true),
+    funnelStep('点赞', ['like'], false),
+    funnelStep('评论', ['comment'], false),
+    funnelStep('发帖', ['post_create'], false)
+  ];
+  var funnelHtml = funnel.map(function(s, i){
+    var width = funnel[0].count ? Math.min(100, Math.round(s.count / funnel[0].count * 100)) : 0;
+    var rate = i === 0
+      ? (s.count ? '基准 100%' : '暂无访问')
+      : '上一步转化 ' + fmtPct(s.count, funnel[i - 1].count);
+    return '<div class="funnel-row"><div class="funnel-head"><b>' + s.label + '</b>' +
+      '<span class="f-count">' + s.count + ' 次</span>' +
+      '<span class="f-meta">' + s.people + ' 人参与' +
+      (i > 0 ? ' · 占访问 ' + fmtPct(s.count, funnel[0].count) : '') + '</span>' +
+      '<span class="f-rate">' + rate + '</span></div>' +
+      '<div class="funnel-track"><div class="funnel-fill" style="width:' + width + '%"></div></div></div>';
+  }).join('');
+
+  /* ---- 4）新老用户 ---- */
+  var oldTotal = 0, newActive = 0, oldActive = 0;
+  profiles.forEach(function(p){
+    var created = tOf(p.created_at);
+    if (!created) return;
+    if (created >= today) { if (activeToday[p.id]) newActive++; }
+    else { oldTotal++; if (activeToday[p.id]) oldActive++; }
+  });
+  var unknownActive = Math.max(0, activeTodayCount - newActive - oldActive);
+  var mixHtml =
+    '<div class="mix-bar" role="img" aria-label="今日活跃构成：新用户 ' + newActive + ' 人，老用户 ' + oldActive + ' 人">' +
+      '<div class="mix-new" style="width:' + (activeTodayCount ? newActive / activeTodayCount * 100 : 0) + '%"></div>' +
+      '<div class="mix-old" style="width:' + (activeTodayCount ? oldActive / activeTodayCount * 100 : 0) + '%"></div>' +
+      '<div class="mix-unknown" style="width:' + (activeTodayCount ? unknownActive / activeTodayCount * 100 : 0) + '%"></div>' +
+    '</div>' +
+    '<div class="mix-grid">' +
+      '<div class="mix-cell"><b>' + todayNew + '</b><span>今日新注册</span><small>其中今日活跃 ' + newActive + ' 人</small></div>' +
+      '<div class="mix-cell"><b>' + oldActive + '</b><span>老用户今日活跃</span><small>老用户共 ' + oldTotal + ' 人</small></div>' +
+      '<div class="mix-cell"><b>' + fmtPct(oldActive, oldTotal) + '</b><span>老用户活跃率</span><small>老用户活跃 ÷ 老用户总数</small></div>' +
+      '<div class="mix-cell"><b>' + activeTodayCount + '</b><span>今日活跃合计</span><small>新 ' + newActive + ' · 老 ' + oldActive +
+        (unknownActive ? ' · 未建档 ' + unknownActive : '') + '</small></div>' +
+    '</div>';
+
+  /* ---- 近 7 天 / 近 30 天逐日数据 ---- */
+  function buildDays(n){
+    var arr = [];
+    for (var i = n - 1; i >= 0; i--) {
+      var d = startOfDay(new Date()); d.setDate(d.getDate() - i);
+      arr.push({start:d.getTime(), end:d.getTime() + 86400000,
+        label:(d.getMonth() + 1) + '/' + d.getDate(), reg:0, views:0, actSet:{}});
+    }
+    profiles.forEach(function(p){
+      var t = tOf(p.created_at);
+      arr.forEach(function(day){ if (t >= day.start && t < day.end) day.reg++; });
+    });
+    events.forEach(function(e){
+      var t = tOf(e.created_at);
+      arr.forEach(function(day){
+        if (t >= day.start && t < day.end) {
+          if (e.user_id) day.actSet[e.user_id] = 1;
+          if (e.type === 'page_view') day.views++;
+        }
+      });
+    });
+    arr.forEach(function(day){ day.act = Object.keys(day.actSet).length; });
+    return arr;
+  }
+  var days7 = buildDays(7);
   var maxBar = 1;
-  days.forEach(function(day){ maxBar = Math.max(maxBar, day.reg, day.act); });
-  var chart = '<div class="chart">' + days.map(function(day){
+  days7.forEach(function(day){ maxBar = Math.max(maxBar, day.reg, day.act); });
+  var chart7 = '<div class="chart">' + days7.map(function(day){
     return '<div class="day"><div class="bars">' +
       '<div class="bar reg" style="height:' + Math.round(day.reg / maxBar * 100) + '%"><i>' + day.reg + '</i></div>' +
       '<div class="bar act" style="height:' + Math.round(day.act / maxBar * 100) + '%"><i>' + day.act + '</i></div>' +
       '</div><div class="day-label">' + day.label + '</div></div>';
   }).join('') + '</div><div class="legend"><span><i class="lg-reg"></i>新注册</span><span><i class="lg-act"></i>活跃用户</span></div>';
 
-  var likeByPost = {}, commentByPost = {};
+  /* ---- 6）近 30 天趋势：访问柱 + 活跃 / 新注册折线 ---- */
+  var days30 = buildDays(30);
+  var trendMax = 1;
+  days30.forEach(function(day){ trendMax = Math.max(trendMax, day.views, day.act, day.reg); });
+  var TW = 560, TH = 215, padL = 36, padR = 12, padT = 16, padB = 30;
+  var plotW = TW - padL - padR, plotH = TH - padT - padB, stepX = plotW / 30;
+  function tx(i){ return padL + stepX * i + stepX / 2; }
+  function ty(v){ return padT + plotH - (v / trendMax) * plotH; }
+  var trendSvg = '<svg class="trend-svg" viewBox="0 0 ' + TW + ' ' + TH + '" role="img" aria-label="近 30 天五站访问、活跃用户与新注册趋势">';
+  [0, 0.5, 1].forEach(function(f){
+    var y = padT + plotH - f * plotH;
+    trendSvg += '<line class="grid-line" x1="' + padL + '" y1="' + y + '" x2="' + (TW - padR) + '" y2="' + y + '"/>' +
+      '<text class="axis-text" x="' + (padL - 6) + '" y="' + (y + 4) + '" text-anchor="end">' + Math.round(trendMax * f) + '</text>';
+  });
+  days30.forEach(function(day, i){
+    var bh = (day.views / trendMax) * plotH;
+    trendSvg += '<rect class="view-bar" x="' + (tx(i) - stepX * 0.32) + '" y="' + (padT + plotH - bh) +
+      '" width="' + (stepX * 0.64) + '" height="' + Math.max(bh, day.views ? 2 : 0) + '" rx="2">' +
+      '<title>' + day.label + '：五站访问 ' + day.views + ' 次，活跃 ' + day.act + ' 人，新注册 ' + day.reg + ' 人</title></rect>';
+  });
+  function polyline(key, cls){
+    return '<polyline class="' + cls + '" points="' + days30.map(function(day, i){
+      return tx(i).toFixed(1) + ',' + ty(day[key]).toFixed(1);
+    }).join(' ') + '"/>';
+  }
+  trendSvg += polyline('act', 'line-act') + polyline('reg', 'line-reg');
+  days30.forEach(function(day, i){
+    trendSvg += '<circle class="dot-act" cx="' + tx(i) + '" cy="' + ty(day.act) + '" r="2.6"><title>' +
+      day.label + ' 活跃 ' + day.act + ' 人</title></circle>' +
+      '<circle class="dot-reg" cx="' + tx(i) + '" cy="' + ty(day.reg) + '" r="2.6"><title>' +
+      day.label + ' 新注册 ' + day.reg + ' 人</title></circle>';
+    if (i % 5 === 0 || i === 29) {
+      trendSvg += '<text class="axis-text" x="' + tx(i) + '" y="' + (TH - 8) + '" text-anchor="' +
+        (i === 29 ? 'end' : 'middle') + '">' + day.label + '</text>';
+    }
+  });
+  trendSvg += '</svg><div class="legend"><span><i class="lg-view"></i>五站访问（柱）</span>' +
+    '<span><i class="lg-act"></i>活跃用户（线）</span><span><i class="lg-reg"></i>新注册（线）</span></div>';
+
+  /* ---- 热门帖子 / 活跃用户（原有） ---- */
+  var likeByPost = {}, commentByPost = {}, postAuthor = {};
   allLikes.forEach(function(l){ likeByPost[l.post_id] = (likeByPost[l.post_id] || 0) + 1; });
   allComments.forEach(function(c){ commentByPost[c.post_id] = (commentByPost[c.post_id] || 0) + 1; });
-  var hot = allPosts.slice().sort(function(a,b){
-    return ((likeByPost[b.id]||0) + (commentByPost[b.id]||0)) - ((likeByPost[a.id]||0) + (commentByPost[a.id]||0));
-  }).slice(0,10);
+  allPosts.forEach(function(p){ postAuthor[p.id] = p.user_id; });
   var profById = {};
   profiles.forEach(function(p){ profById[p.id] = p; });
+  var hot = allPosts.slice().sort(function(a, b){
+    return ((likeByPost[b.id] || 0) + (commentByPost[b.id] || 0)) -
+           ((likeByPost[a.id] || 0) + (commentByPost[a.id] || 0));
+  }).slice(0, 10);
   var hotHtml = hot.length ? hot.map(function(p, idx){
     var author = (p.user_id && profById[p.user_id] && profById[p.user_id].nickname) || p.nickname || '同学';
-    return '<div class="rank-row"><span class="rank-no">' + (idx+1) + '</span>' +
+    return '<div class="rank-row"><span class="rank-no">' + (idx + 1) + '</span>' +
       '<div class="rank-main"><div class="rank-title">' + esc(p.title) + '</div>' +
-      '<div class="rank-sub">' + esc(author) + ' · ♥ ' + (likeByPost[p.id]||0) + ' · 评论 ' + (commentByPost[p.id]||0) + '</div></div>' +
-      '<span class="rank-score">' + ((likeByPost[p.id]||0) + (commentByPost[p.id]||0)) + '</span></div>';
+      '<div class="rank-sub">' + esc(author) + ' · ♥ ' + (likeByPost[p.id] || 0) + ' · 评论 ' + (commentByPost[p.id] || 0) + '</div></div>' +
+      '<span class="rank-score">' + ((likeByPost[p.id] || 0) + (commentByPost[p.id] || 0)) + '</span></div>';
   }).join('') : '<div class="profile-empty">还没有帖子。</div>';
 
-  var eventByUser = {};
-  events.forEach(function(e){ if (e.user_id) eventByUser[e.user_id] = (eventByUser[e.user_id] || 0) + 1; });
-  var activeUsers = Object.keys(eventByUser).sort(function(a,b){ return eventByUser[b] - eventByUser[a]; }).slice(0,10);
+  var eventByUser = {}, lastEventByUser = {};
+  events.forEach(function(e){
+    if (!e.user_id) return;
+    eventByUser[e.user_id] = (eventByUser[e.user_id] || 0) + 1;
+    var t = tOf(e.created_at);
+    if (t > (lastEventByUser[e.user_id] || 0)) lastEventByUser[e.user_id] = t;
+  });
+  var activeUsers = Object.keys(eventByUser).sort(function(a, b){ return eventByUser[b] - eventByUser[a]; }).slice(0, 10);
   var activeHtml = activeUsers.length ? activeUsers.map(function(uid, idx){
     var p = profById[uid] || {};
-    return '<div class="rank-row"><span class="rank-no">' + (idx+1) + '</span>' +
+    return '<div class="rank-row"><span class="rank-no">' + (idx + 1) + '</span>' +
       '<div class="rank-main"><div class="rank-title">' + esc(p.nickname || '同学') + '</div>' +
       '<div class="rank-sub">' + esc(p.email || '') + (p.last_seen_at ? ' · 最近活跃 ' + timeAgo(p.last_seen_at) : '') + '</div></div>' +
       '<span class="rank-score">' + eventByUser[uid] + ' 次</span></div>';
   }).join('') : '<div class="profile-empty">还没有行为记录。</div>';
 
+  /* ---- 5）用户列表数据 ---- */
+  var postsByUser = {}, commentsByUser = {}, receivedByUser = {};
+  allPosts.forEach(function(p){ if (p.user_id) postsByUser[p.user_id] = (postsByUser[p.user_id] || 0) + 1; });
+  allComments.forEach(function(c){ if (c.user_id) commentsByUser[c.user_id] = (commentsByUser[c.user_id] || 0) + 1; });
+  allLikes.forEach(function(l){
+    var author = postAuthor[l.post_id];
+    if (author) receivedByUser[author] = (receivedByUser[author] || 0) + 1;
+  });
+  dataUsersCache = profiles.map(function(p){
+    return {
+      id:p.id, nickname:p.nickname || '同学', email:p.email || '',
+      created_at:p.created_at || '', createdTs:tOf(p.created_at),
+      lastTs:Math.max(tOf(p.last_seen_at), lastEventByUser[p.id] || 0),
+      posts:postsByUser[p.id] || 0, comments:commentsByUser[p.id] || 0,
+      received:receivedByUser[p.id] || 0
+    };
+  });
+
+  var stampNo = 'DATA-' + now.getFullYear() +
+    ('0' + (now.getMonth() + 1)).slice(-2) + ('0' + now.getDate()).slice(-2);
+  var stampTime = ('0' + now.getHours()).slice(-2) + ':' + ('0' + now.getMinutes()).slice(-2);
+
   $('dataBody').innerHTML =
+    '<div class="data-stamp"><b>' + stampNo + '</b><span>统计截至 ' + stampTime + '</span>' +
+      '<span>趋势与漏斗按近 30 天事件计算</span>' +
+      '<button class="btn-ghost" id="btnRefreshData" type="button" style="margin-left:auto">重新统计</button></div>' +
     '<div class="data-grid">' +
       '<div class="data-card"><b>' + profiles.length + '</b><span>总注册用户</span></div>' +
       '<div class="data-card"><b>' + todayNew + '</b><span>今日新增</span></div>' +
-      '<div class="data-card"><b>' + Object.keys(activeToday).length + '</b><span>今日活跃</span></div>' +
+      '<div class="data-card"><b>' + activeTodayCount + '</b><span>今日活跃</span></div>' +
+      '<div class="data-card"><b>' + viewsToday + '</b><span>今日五站访问</span></div>' +
+      '<div class="data-card"><b>' + viewsWeek + '</b><span>近 7 天五站访问</span></div>' +
       '<div class="data-card"><b>' + allPosts.length + '</b><span>总帖子</span></div>' +
       '<div class="data-card"><b>' + allComments.length + '</b><span>总评论</span></div>' +
       '<div class="data-card"><b>' + allLikes.length + '</b><span>总点赞</span></div>' +
     '</div>' +
-    '<div class="data-sec"><h3>近 7 天注册与活跃</h3>' + chart + '</div>' +
-    '<div class="data-sec"><h3>热门帖子 Top 10</h3>' + hotHtml + '</div>' +
-    '<div class="data-sec"><h3>活跃用户 Top 10</h3>' + activeHtml + '</div>';
+    '<div class="data-sec"><h3><span class="sec-no">记录 01</span>各站访问量<span class="sec-note">页面打开次数，近 7 天含今日</span></h3>' +
+      '<div class="plot">' + siteHtml +
+      '<p class="plot-note">五站今日共 <b>' + viewsToday + ' 次</b>，近 7 天共 <b>' + viewsWeek + ' 次</b>；百分比为该站占近 7 天总访问的份额。</p></div></div>' +
+    '<div class="data-sec"><h3><span class="sec-no">记录 02</span>今日时段活跃分布<span class="sec-note">0–23 时事件次数</span></h3>' +
+      '<div class="plot">' + hourHtml +
+      '<p class="plot-note">' + (eventsToday
+        ? '今日共 <b>' + eventsToday + ' 次</b>事件，高峰在 <b>' + peakHour + ' 时</b>（' + hours[peakHour] + ' 次）。'
+        : '今天还没有行为记录，柱子为真实的 0。') + '</p></div></div>' +
+    '<div class="data-sec"><h3><span class="sec-no">记录 03</span>互动漏斗<span class="sec-note">近 30 天</span></h3>' +
+      '<div class="plot">' + funnelHtml +
+      '<p class="plot-note">转化率按次数计算；「人数」只统计登录用户，匿名访问不计人数。</p></div></div>' +
+    '<div class="data-sec"><h3><span class="sec-no">记录 04</span>新老用户<span class="sec-note">今日</span></h3>' +
+      '<div class="plot">' + mixHtml +
+      '<div class="legend"><span><i class="lg-reg"></i>新用户活跃</span><span><i class="lg-act"></i>老用户活跃</span>' +
+      (unknownActive ? '<span>灰色为未建档活跃</span>' : '') + '</div></div></div>' +
+    '<div class="data-sec"><h3><span class="sec-no">记录 05</span>近 7 天注册与活跃</h3>' +
+      '<div class="plot">' + chart7 + '</div></div>' +
+    '<div class="data-sec"><h3><span class="sec-no">记录 06</span>近 30 天趋势<span class="sec-note">访问 / 活跃 / 新注册</span></h3>' +
+      '<div class="plot">' + trendSvg + '</div></div>' +
+    '<div class="data-sec"><h3><span class="sec-no">记录 07</span>用户列表<span class="sec-note">可搜索昵称或邮箱</span></h3>' +
+      '<div class="user-tools">' +
+        '<label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+        '<input id="dataUserSearch" type="search" placeholder="搜索昵称或邮箱…" aria-label="搜索用户" value="' + esc(dataUserQuery) + '"></label>' +
+        '<select id="dataUserSort" aria-label="用户排序方式">' +
+          '<option value="last">按最近活跃</option><option value="created">按注册时间</option>' +
+          '<option value="posts">按发帖数</option><option value="comments">按评论数</option>' +
+          '<option value="received">按获赞数</option><option value="name">按昵称</option>' +
+        '</select>' +
+        '<button class="btn-ghost" id="dataUserDir" type="button" aria-label="切换升降序">' +
+          (dataUserDir === -1 ? '降序 ↓' : '升序 ↑') + '</button>' +
+      '</div>' +
+      '<p class="user-count" id="dataUserCount"></p>' +
+      '<div id="dataUserList"></div></div>' +
+    '<div class="data-sec"><h3><span class="sec-no">记录 08</span>热门帖子 Top 10</h3>' + hotHtml + '</div>' +
+    '<div class="data-sec"><h3><span class="sec-no">记录 09</span>活跃用户 Top 10<span class="sec-note">近 30 天事件次数</span></h3>' + activeHtml + '</div>';
+
+  var sortSel = $('dataUserSort');
+  if (sortSel) sortSel.value = dataUserSort;
+  renderUserList();
+  var searchInput = $('dataUserSearch');
+  if (searchInput) searchInput.addEventListener('input', function(){
+    dataUserQuery = this.value;
+    renderUserList();
+  });
+  if (sortSel) sortSel.addEventListener('change', function(){
+    dataUserSort = this.value;
+    renderUserList();
+  });
+  var dirBtn = $('dataUserDir');
+  if (dirBtn) dirBtn.addEventListener('click', function(){
+    dataUserDir = -dataUserDir;
+    this.textContent = dataUserDir === -1 ? '降序 ↓' : '升序 ↑';
+    renderUserList();
+  });
+  var refreshBtn = $('btnRefreshData');
+  if (refreshBtn) refreshBtn.addEventListener('click', openData);
 }
 function closeData(){
   if (!$('dataOverlay').classList.contains('open')) return;
