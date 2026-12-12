@@ -60,6 +60,7 @@ img,video{display:block;max-width:100%}
 
 /* ===== 登录注册弹窗 ===== */
 .auth-tabs{display:flex;background:var(--chip);border-radius:999px;padding:4px;gap:2px;margin-bottom:18px}
+.auth-tabs[hidden]{display:none}
 .auth-tabs button{flex:1;padding:9px 4px;border-radius:999px;font-size:13.5px;color:var(--muted);min-height:40px;font-weight:700;white-space:nowrap}
 .auth-tabs button.on{background:var(--navy);color:#f5eedd}
 .auth-pane[hidden]{display:none}
@@ -211,6 +212,10 @@ footer .privacy{display:block;margin-top:6px;font-size:11.5px;opacity:.85}
 .avatar-edit .avatar-big{width:64px;height:64px;font-size:26px}
 .btn-ghost{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:700;min-height:40px}
 .btn-ghost:hover{border-color:var(--amber)}
+.password-box{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.password-box h3{margin:0 0 8px;font-size:15px}
+.password-hint{font-size:13px;color:var(--muted);margin:0 0 14px;line-height:1.6}
+.password-box .btn-ghost{width:100%;min-height:46px;border-radius:14px}
 
 /* ===== 数据后台 ===== */
 .sheet.wide{max-width:760px}
@@ -427,7 +432,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 <div class="overlay" id="authOverlay" role="dialog" aria-modal="true" aria-label="登录注册">
   <div class="sheet">
     <div class="sheet-head"><h2 id="authTitle">登录</h2><button class="btn-x" id="btnCloseAuth" type="button" aria-label="关闭">✕</button></div>
-    <div class="auth-tabs" role="tablist" aria-label="登录方式">
+    <div class="auth-tabs" id="authTabs" role="tablist" aria-label="登录方式">
       <button data-authtab="password" class="on" type="button">密码登录</button>
       <button data-authtab="otp" type="button">免密链接登录</button>
       <button data-authtab="register" type="button">注册</button>
@@ -439,7 +444,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
       <div class="field"><label for="loginPassword">密码</label>
         <input type="password" id="loginPassword" autocomplete="current-password" placeholder="输入密码"></div>
       <button class="btn-main" id="btnPasswordLogin" type="button">登录</button>
-      <p class="auth-hint">还没有账号？<button type="button" data-goto-tab="register">去注册</button> · 忘了密码？<button type="button" data-goto-tab="otp">用免密链接登录</button></p>
+      <p class="auth-hint">还没有账号？<button type="button" data-goto-tab="register">去注册</button> · <button type="button" data-goto-tab="forgot">忘记密码</button></p>
     </div>
 
     <div class="auth-pane" id="paneOtp" hidden>
@@ -456,6 +461,23 @@ button:disabled{cursor:not-allowed;opacity:.55}
         <input type="password" id="regPassword" autocomplete="new-password" placeholder="至少 6 位"></div>
       <button class="btn-main" id="btnRegister" type="button">注册</button>
       <p class="auth-hint">注册后确认邮件会发到你的邮箱，点邮件里的链接激活账号，再回来登录。</p>
+    </div>
+
+    <div class="auth-pane" id="paneForgot" hidden>
+      <div class="field"><label for="forgotEmail">邮箱</label>
+        <input type="email" id="forgotEmail" autocomplete="email" placeholder="you@example.com"></div>
+      <button class="btn-main" id="btnSendReset" type="button">发送重置密码邮件</button>
+      <p class="auth-hint">重置链接会发到你的邮箱，点开链接回到本站后就能设置新密码。以前用免密链接登录、从没设过密码，也可以用这个给账号设置密码。</p>
+      <p class="auth-hint"><button type="button" data-goto-tab="password">返回密码登录</button></p>
+    </div>
+
+    <div class="auth-pane" id="paneReset" hidden>
+      <div class="field"><label for="resetPassword1">新密码（至少 6 位）</label>
+        <input type="password" id="resetPassword1" autocomplete="new-password" placeholder="至少 6 位"></div>
+      <div class="field"><label for="resetPassword2">再输入一次新密码</label>
+        <input type="password" id="resetPassword2" autocomplete="new-password" placeholder="两次输入要一致"></div>
+      <button class="btn-main" id="btnDoResetPassword" type="button">设置新密码</button>
+      <p class="auth-hint">设置成功后，以后就能用邮箱 + 密码登录了。</p>
     </div>
 
     <p class="auth-status" id="authStatus"></p>
@@ -1023,19 +1045,29 @@ function friendlyAuthError(err){
   if (/rate limit|too many|For security purposes/i.test(m) || code === 'over_email_send_rate_limit') return '发送太频繁了，等一分钟再试。';
   if (/expired|invalid.*token|otp/i.test(m) || code === 'otp_expired') return '链接已失效或过期，重新发送一个吧。';
   if (/Password should be|at least 6/i.test(m) || code === 'weak_password') return '密码太短，至少 6 位。';
+  if (/same.*password|different from.*old/i.test(m)) return '新密码不能和旧密码相同，换一个吧。';
+  if (/reauthentication|recent.*login/i.test(m)) return '为了账号安全，请先退出，再用免密链接重新登录后设置密码；或用「忘记密码」发重置邮件。';
   if (/valid email|invalid.*email/i.test(m)) return '邮箱格式看起来不对，请检查一下。';
   if (/fetch|network/i.test(m)) return '网络连接失败，检查网络后重试。';
   return m ? ('操作失败：' + m) : '操作失败，请稍后再试。';
 }
 function authStatus(msg){ $('authStatus').textContent = msg || ''; }
 function switchAuthTab(tab){
+  var highlight = tab === 'forgot' ? 'password' : tab;
   document.querySelectorAll('[data-authtab]').forEach(function(b){
-    b.classList.toggle('on', b.getAttribute('data-authtab') === tab);
+    b.classList.toggle('on', b.getAttribute('data-authtab') === highlight);
   });
+  $('authTabs').hidden = tab === 'reset';
   $('panePassword').hidden = tab !== 'password';
   $('paneOtp').hidden = tab !== 'otp';
   $('paneRegister').hidden = tab !== 'register';
-  $('authTitle').textContent = tab === 'register' ? '注册账号' : '登录';
+  $('paneForgot').hidden = tab !== 'forgot';
+  $('paneReset').hidden = tab !== 'reset';
+  $('authTitle').textContent = tab === 'register' ? '注册账号'
+    : tab === 'forgot' ? '忘记密码'
+    : tab === 'reset' ? '设置新密码' : '登录';
+  if (tab === 'forgot' && !$('forgotEmail').value.trim() && $('loginEmail').value.trim())
+    $('forgotEmail').value = $('loginEmail').value.trim();
   authStatus('');
 }
 function openAuth(tab){
@@ -1126,6 +1158,39 @@ function doSendOtp(){
     setBtnBusy('btnSendOtp', false, '发送登录链接');
   });
 }
+var resetCountdown = null;
+function doSendReset(){
+  var email = $('forgotEmail').value.trim();
+  if (!validEmail(email)) { authStatus('请先填一个有效的邮箱地址。'); return; }
+  setBtnBusy('btnSendReset', true, '发送中…'); authStatus('');
+  sb.auth.resetPasswordForEmail(email, {redirectTo:'https://media.dxsczsys.com/'}).then(function(r){
+    if (r.error) throw r.error;
+    authStatus('重置邮件已发到 ' + email + '，去邮箱点开链接，回到本站后设置新密码（没收到看看垃圾邮件箱）。');
+    var left = 60;
+    $('btnSendReset').textContent = left + ' 秒后重发';
+    clearInterval(resetCountdown);
+    resetCountdown = setInterval(function(){
+      left--;
+      if (left <= 0) { clearInterval(resetCountdown); setBtnBusy('btnSendReset', false, '发送重置密码邮件'); }
+      else $('btnSendReset').textContent = left + ' 秒后重发';
+    }, 1000);
+  }).catch(function(err){
+    authStatus(friendlyAuthError(err));
+    setBtnBusy('btnSendReset', false, '发送重置密码邮件');
+  });
+}
+function doResetPassword(){
+  var pw1 = $('resetPassword1').value, pw2 = $('resetPassword2').value;
+  if (pw1.length < 6) { authStatus('新密码至少 6 位。'); $('resetPassword1').focus(); return; }
+  if (pw1 !== pw2) { authStatus('两次输入的密码不一致，请重新输入。'); $('resetPassword2').focus(); return; }
+  setBtnBusy('btnDoResetPassword', true, '设置中…'); authStatus('');
+  sb.auth.updateUser({password:pw1}).then(function(r){
+    if (r.error) throw r.error;
+    $('resetPassword1').value = ''; $('resetPassword2').value = '';
+    closeAuth(); toast('密码设置成功，以后可用邮箱 + 密码登录了');
+  }).catch(function(err){ authStatus(friendlyAuthError(err)); })
+   .then(function(){ setBtnBusy('btnDoResetPassword', false, '设置新密码'); });
+}
 function doLogout(){
   sb.auth.signOut().then(function(){ toast('已退出登录'); })
     .catch(function(){ toast('退出失败，再试一次'); });
@@ -1141,9 +1206,13 @@ $('authOverlay').addEventListener('click', function(e){ if (e.target === this) c
 $('btnPasswordLogin').addEventListener('click', doPasswordLogin);
 $('btnRegister').addEventListener('click', doRegister);
 $('btnSendOtp').addEventListener('click', doSendOtp);
+$('btnSendReset').addEventListener('click', doSendReset);
+$('btnDoResetPassword').addEventListener('click', doResetPassword);
 $('loginPassword').addEventListener('keydown', function(e){ if (e.key === 'Enter') doPasswordLogin(); });
 $('regPassword').addEventListener('keydown', function(e){ if (e.key === 'Enter') doRegister(); });
 $('otpEmail').addEventListener('keydown', function(e){ if (e.key === 'Enter') doSendOtp(); });
+$('forgotEmail').addEventListener('keydown', function(e){ if (e.key === 'Enter') doSendReset(); });
+$('resetPassword2').addEventListener('keydown', function(e){ if (e.key === 'Enter') doResetPassword(); });
 $('empty').addEventListener('click', function(e){
   if (e.target.id === 'btnEmptyPublish') { openPublish(); return; }
   if (e.target.id === 'btnClearFilter') {
@@ -1224,7 +1293,15 @@ function renderUserProfile(prof, userPosts, likeTotal, commentCount, likeByPost)
       '<div class="field"><label for="editBio">简介</label>' +
       '<input type="text" id="editBio" maxlength="60" placeholder="一句话介绍自己" value="' + esc(prof.bio || '') + '"></div>' +
       '<button class="btn-main" id="btnSaveProfile" type="button">保存资料</button>' +
-      '<p class="form-status" id="profileStatus"></p></div>';
+      '<p class="form-status" id="profileStatus"></p></div>' +
+      '<div class="password-box"><h3>设置密码</h3>' +
+      '<p class="password-hint">以前用免密链接登录、从没设过密码？在这里设置，之后就能用邮箱 + 密码登录。已经设过密码也可以在这里改新密码。</p>' +
+      '<div class="field"><label for="newPassword1">新密码（至少 6 位）</label>' +
+      '<input type="password" id="newPassword1" autocomplete="new-password" placeholder="至少 6 位"></div>' +
+      '<div class="field"><label for="newPassword2">再输入一次新密码</label>' +
+      '<input type="password" id="newPassword2" autocomplete="new-password" placeholder="两次输入要一致"></div>' +
+      '<button class="btn-ghost" id="btnSetPassword" type="button">设置密码</button>' +
+      '<p class="form-status" id="passwordStatus"></p></div>';
   }
   html += '<div class="profile-posts"><h3>' + (isMe ? '我的帖子' : '他的帖子') + '（' + userPosts.length + '）</h3>';
   if (!userPosts.length) html += '<div class="profile-empty">还没有发过帖子。</div>';
@@ -1268,7 +1345,29 @@ function renderUserProfile(prof, userPosts, likeTotal, commentCount, likeByPost)
       $('editAvatarPreview').innerHTML = '<img src="' + pickedAvatarUrl + '" alt="">';
     });
     $('btnSaveProfile').addEventListener('click', saveProfile);
+    $('btnSetPassword').addEventListener('click', setMyPassword);
+    $('newPassword2').addEventListener('keydown', function(e){ if (e.key === 'Enter') setMyPassword(); });
   }
+}
+function setMyPassword(){
+  if (!currentUser) return;
+  var pw1 = $('newPassword1').value, pw2 = $('newPassword2').value;
+  var status = $('passwordStatus');
+  if (pw1.length < 6) { status.textContent = '新密码至少 6 位。'; $('newPassword1').focus(); return; }
+  if (pw1 !== pw2) { status.textContent = '两次输入的密码不一致，请重新输入。'; $('newPassword2').focus(); return; }
+  var btn = $('btnSetPassword');
+  btn.disabled = true; btn.textContent = '设置中…'; status.textContent = '';
+  sb.auth.updateUser({password:pw1}).then(function(r){
+    if (r.error) throw r.error;
+    $('newPassword1').value = ''; $('newPassword2').value = '';
+    status.textContent = '密码设置成功，以后可用邮箱 + 密码登录了。';
+    toast('密码设置成功');
+  }).catch(function(err){
+    status.textContent = friendlyAuthError(err);
+  }).then(function(){
+    var b = $('btnSetPassword');
+    if (b) { b.disabled = false; b.textContent = '设置密码'; }
+  });
 }
 function saveProfile(){
   if (!currentUser) return;
@@ -1436,6 +1535,16 @@ renderAuthArea();
 var hashParams = new URLSearchParams((location.hash || '').replace(/^#/, ''));
 var hashError = hashParams.get('error_description') || hashParams.get('error_code') || '';
 var hashLogin = !!hashParams.get('access_token');
+var hashRecovery = hashParams.get('type') === 'recovery';
+var recoveryPromptShown = false;
+function maybeShowRecoveryPrompt(event){
+  if (recoveryPromptShown || !currentUser) return;
+  if (event !== 'PASSWORD_RECOVERY' && !hashRecovery) return;
+  recoveryPromptShown = true;
+  hashRecovery = false;
+  openAuth('reset');
+  authStatus('已通过重置邮件链接验证身份，设置一个新密码吧。');
+}
 if (window.supabase && window.supabase.createClient) {
   sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY, {
     auth: {
@@ -1451,6 +1560,7 @@ if (window.supabase && window.supabase.createClient) {
     checkAdminAccess();
     ensureProfile();
     trackPageViewOnce();
+    maybeShowRecoveryPrompt(null);
     if (currentUser) scheduleRefetch();
   }).catch(function(){ trackPageViewOnce(); });
   sb.auth.onAuthStateChange(function(event, session){
@@ -1461,7 +1571,8 @@ if (window.supabase && window.supabase.createClient) {
     renderAuthArea();
     checkAdminAccess();
     ensureProfile();
-    if (event === 'SIGNED_IN' && hashLogin) { hashLogin = false; toast('登录成功，欢迎回来'); }
+    maybeShowRecoveryPrompt(event);
+    if (event === 'SIGNED_IN' && hashLogin && !recoveryPromptShown) { hashLogin = false; toast('登录成功，欢迎回来'); }
     if ((currentUser && currentUser.id) !== was) scheduleRefetch();
   });
   subscribeRealtime();
