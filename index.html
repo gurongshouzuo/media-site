@@ -1295,12 +1295,8 @@ function renderUserProfile(prof, userPosts, likeTotal, commentCount, likeByPost)
       '<button class="btn-main" id="btnSaveProfile" type="button">保存资料</button>' +
       '<p class="form-status" id="profileStatus"></p></div>' +
       '<div class="password-box"><h3>设置密码</h3>' +
-      '<p class="password-hint">以前用免密链接登录、从没设过密码？在这里设置，之后就能用邮箱 + 密码登录。已经设过密码也可以在这里改新密码。</p>' +
-      '<div class="field"><label for="newPassword1">新密码（至少 6 位）</label>' +
-      '<input type="password" id="newPassword1" autocomplete="new-password" placeholder="至少 6 位"></div>' +
-      '<div class="field"><label for="newPassword2">再输入一次新密码</label>' +
-      '<input type="password" id="newPassword2" autocomplete="new-password" placeholder="两次输入要一致"></div>' +
-      '<button class="btn-ghost" id="btnSetPassword" type="button">设置密码</button>' +
+      '<p class="password-hint">为了账号安全，设置或修改密码前需要先验证邮箱。验证邮件会发到 ' + esc(currentUser.email || '你的邮箱') + '，点开邮件里的链接回到本站后，再输入新密码。</p>' +
+      '<button class="btn-ghost" id="btnSetPassword" type="button">发送验证邮件</button>' +
       '<p class="form-status" id="passwordStatus"></p></div>';
   }
   html += '<div class="profile-posts"><h3>' + (isMe ? '我的帖子' : '他的帖子') + '（' + userPosts.length + '）</h3>';
@@ -1345,28 +1341,47 @@ function renderUserProfile(prof, userPosts, likeTotal, commentCount, likeByPost)
       $('editAvatarPreview').innerHTML = '<img src="' + pickedAvatarUrl + '" alt="">';
     });
     $('btnSaveProfile').addEventListener('click', saveProfile);
-    $('btnSetPassword').addEventListener('click', setMyPassword);
-    $('newPassword2').addEventListener('keydown', function(e){ if (e.key === 'Enter') setMyPassword(); });
+    $('btnSetPassword').addEventListener('click', sendPasswordVerifyEmail);
+    syncPasswordVerifyBtn();
   }
 }
-function setMyPassword(){
-  if (!currentUser) return;
-  var pw1 = $('newPassword1').value, pw2 = $('newPassword2').value;
-  var status = $('passwordStatus');
-  if (pw1.length < 6) { status.textContent = '新密码至少 6 位。'; $('newPassword1').focus(); return; }
-  if (pw1 !== pw2) { status.textContent = '两次输入的密码不一致，请重新输入。'; $('newPassword2').focus(); return; }
+/* 改密安全规则：主页不再直接改密码，先发验证邮件到本人邮箱，
+   点邮件链接（type=recovery）回到本站后才弹新密码表单（见 maybeShowRecoveryPrompt）。 */
+var passwordVerifyCooldownUntil = 0;
+var passwordVerifyTimer = null;
+function syncPasswordVerifyBtn(){
   var btn = $('btnSetPassword');
-  btn.disabled = true; btn.textContent = '设置中…'; status.textContent = '';
-  sb.auth.updateUser({password:pw1}).then(function(r){
+  if (!btn) return;
+  var left = Math.ceil((passwordVerifyCooldownUntil - Date.now()) / 1000);
+  if (left > 0) {
+    btn.disabled = true;
+    btn.textContent = left + ' 秒后重发';
+  } else {
+    btn.disabled = false;
+    btn.textContent = '发送验证邮件';
+    if (passwordVerifyTimer) { clearInterval(passwordVerifyTimer); passwordVerifyTimer = null; }
+  }
+}
+function sendPasswordVerifyEmail(){
+  if (!currentUser || !currentUser.email) return;
+  if (Date.now() < passwordVerifyCooldownUntil) { syncPasswordVerifyBtn(); return; }
+  var email = currentUser.email;
+  var status = $('passwordStatus');
+  var btn = $('btnSetPassword');
+  btn.disabled = true; btn.textContent = '发送中…'; status.textContent = '';
+  sb.auth.resetPasswordForEmail(email, {redirectTo:'https://media.dxsczsys.com/'}).then(function(r){
     if (r.error) throw r.error;
-    $('newPassword1').value = ''; $('newPassword2').value = '';
-    status.textContent = '密码设置成功，以后可用邮箱 + 密码登录了。';
-    toast('密码设置成功');
+    passwordVerifyCooldownUntil = Date.now() + 60 * 1000;
+    clearInterval(passwordVerifyTimer);
+    passwordVerifyTimer = setInterval(syncPasswordVerifyBtn, 1000);
+    syncPasswordVerifyBtn();
+    var s = $('passwordStatus');
+    if (s) s.textContent = '验证邮件已发到 ' + email + '，去邮箱点开链接，回到本站后设置新密码（没收到看看垃圾邮件箱）。';
+    toast('验证邮件已发送');
   }).catch(function(err){
-    status.textContent = friendlyAuthError(err);
-  }).then(function(){
-    var b = $('btnSetPassword');
-    if (b) { b.disabled = false; b.textContent = '设置密码'; }
+    var s = $('passwordStatus');
+    if (s) s.textContent = friendlyAuthError(err);
+    syncPasswordVerifyBtn();
   });
 }
 function saveProfile(){
