@@ -426,6 +426,60 @@ button:disabled{cursor:not-allowed;opacity:.55}
   button{transition:none}
   button:active:not(:disabled){transform:none}
 }
+
+/* ===== 多媒体：九宫格 / 轮播 / 大图 / 多选预览 ===== */
+.toast{z-index:200}
+.media-grid{display:grid;gap:3px;background:var(--card)}
+.media-grid.cols-2{grid-template-columns:repeat(2,1fr)}
+.media-grid.cols-3{grid-template-columns:repeat(3,1fr)}
+.mg-item{position:relative;aspect-ratio:1/1;overflow:hidden;background:var(--chip);cursor:pointer;padding:0;display:block;width:100%}
+.mg-item img,.mg-item video{width:100%;height:100%;object-fit:cover}
+.mg-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;pointer-events:none}
+.mg-play span{width:34px;height:34px;border-radius:50%;background:rgba(13,30,58,.65);display:flex;align-items:center;justify-content:center}
+.detail-media{position:relative;overflow:hidden}
+.carousel-track{display:flex;transition:transform .32s ease}
+.carousel-slide{flex:0 0 100%;min-width:0;display:flex;align-items:center;justify-content:center;background:#000}
+.carousel-slide img{width:100%;max-height:62dvh;object-fit:contain;cursor:zoom-in}
+.carousel-slide video{width:100%;max-height:62dvh;background:#000}
+.car-btn{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;background:rgba(13,30,58,.62);color:#fff;font-size:24px;line-height:1;display:flex;align-items:center;justify-content:center;z-index:3;padding:0 0 3px}
+.car-btn[hidden]{display:none}
+.car-btn:hover{background:rgba(13,30,58,.85)}
+.car-prev{left:10px}.car-next{right:10px}
+.car-count{position:absolute;top:10px;left:10px;background:rgba(13,30,58,.72);color:#f5eedd;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;z-index:3;pointer-events:none;font-variant-numeric:tabular-nums}
+.car-expand{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;background:rgba(13,30,58,.62);color:#fff;display:flex;align-items:center;justify-content:center;z-index:3}
+.car-expand:hover{background:rgba(13,30,58,.85)}
+.car-dots{display:flex;gap:6px;justify-content:center;align-items:center;padding:10px 0;background:#000}
+.car-dots button{width:8px;height:8px;border-radius:999px;background:rgba(255,255,255,.45);padding:0;flex:none}
+.car-dots button.on{background:var(--amber);width:20px}
+.viewer{position:fixed;inset:0;z-index:90;background:#05080f;display:none;flex-direction:column;overscroll-behavior:contain}
+.viewer.open{display:flex}
+.viewer-top{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 8px;color:#f5eedd}
+.viewer-count{flex:1;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;padding-left:38px}
+.viewer-close{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:16px;display:flex;align-items:center;justify-content:center;flex:none}
+.viewer-stage{position:relative;flex:1;overflow:hidden;display:flex;min-height:0}
+.viewer-track{display:flex;width:100%;transition:transform .32s ease}
+.viewer-slide{flex:0 0 100%;min-width:0;display:flex;align-items:center;justify-content:center}
+.viewer-slide img{max-width:100%;max-height:100%;object-fit:contain}
+.viewer-slide video{width:100%;max-height:100%;background:#000}
+.viewer .car-btn{width:44px;height:44px;background:rgba(255,255,255,.14)}
+.viewer .car-btn:hover{background:rgba(255,255,255,.28)}
+.viewer-dots{background:transparent;padding:12px 0 calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.pick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pick-grid[hidden]{display:none}
+.pick-item{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#000}
+.pick-item img,.pick-item video{width:100%;height:100%;object-fit:cover}
+.pick-no{position:absolute;left:6px;top:6px;background:rgba(13,30,58,.72);color:#f5eedd;font-size:11.5px;font-weight:700;min-width:20px;height:20px;border-radius:999px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.pick-type{position:absolute;left:6px;bottom:6px;background:rgba(13,30,58,.72);color:#f5eedd;font-size:11px;padding:2px 8px;border-radius:999px}
+.pick-x{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:rgba(13,30,58,.78);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
+.pick-add{aspect-ratio:1/1;border:2px dashed var(--line);border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);background:var(--card);font-weight:700;font-size:13.5px}
+.pick-add:hover{border-color:var(--amber);color:var(--amber2)}
+.pick-add-plus{font-size:24px;line-height:1;font-weight:400}
+.pick-hint{font-size:12.5px;color:var(--muted);margin:8px 2px 0}
+.pick-hint[hidden]{display:none}
+.thumb-wrap{position:relative;flex:none;display:block}
+.thumb-count{position:absolute;right:4px;bottom:4px;background:rgba(13,30,58,.78);color:#f5eedd;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px}
+@media(prefers-reduced-motion:reduce){.carousel-track,.viewer-track{transition:none}}
+
 </style>
 </head>
 <body>
@@ -443,7 +497,7 @@ button:disabled{cursor:not-allowed;opacity:.55}
 
 <section class="hero">
   <h1>分享你的<em>校园瞬间</em></h1>
-  <p>照片、视频随手发，点赞评论实时互动。浏览免登录，登录后即可发布与互动。</p>
+  <p>照片、视频随手发，一次最多 9 个可混合发，点赞评论实时互动。浏览免登录，登录后即可发布与互动。</p>
   <div class="live-dot" id="liveDot"><i></i><span id="liveText">正在连接…</span></div>
 </section>
 
@@ -489,19 +543,17 @@ button:disabled{cursor:not-allowed;opacity:.55}
     </div>
     <div class="field">
       <label for="pubTitle">标题</label>
-      <input type="text" id="pubTitle" maxlength="80" placeholder="给这张照片 / 这段视频起个标题">
+      <input type="text" id="pubTitle" maxlength="80" placeholder="起个标题">
     </div>
     <div class="field">
-      <label>照片或视频</label>
+      <label>照片 / 视频（可多选，最多 9 个）</label>
       <div class="drop" id="dropZone">
         <b>点这里选择文件</b>
-        <span class="hint">支持图片与视频，单个文件不超过 50MB</span>
+        <span class="hint">可一次选多张照片、多个视频混合发，最多 9 个，单个不超过 50MB</span>
       </div>
-      <div class="preview" id="previewBox" hidden>
-        <div id="previewMedia"></div>
-        <button class="btn-x" id="btnRemoveFile" type="button" aria-label="移除文件">✕</button>
-      </div>
-      <input type="file" id="fileInput" accept="image/*,video/*" hidden>
+      <div class="pick-grid" id="pickGrid" hidden></div>
+      <p class="pick-hint" id="pickHint" hidden></p>
+      <input type="file" id="fileInput" accept="image/*,video/*" multiple hidden>
     </div>
     <button class="btn-main" id="btnDoPublish" type="button">发布</button>
     <p class="form-status" id="publishStatus"></p>
@@ -604,6 +656,17 @@ button:disabled{cursor:not-allowed;opacity:.55}
     <div class="sheet-head"><h2>数据后台</h2><button class="btn-x" id="btnCloseData" type="button" aria-label="关闭">✕</button></div>
     <div id="dataBody"><div class="data-loading">正在统计…</div></div>
   </div>
+</div>
+
+<!-- 大图查看 -->
+<div class="viewer" id="viewerOverlay" role="dialog" aria-modal="true" aria-label="大图查看">
+  <div class="viewer-top"><span class="viewer-count" id="viewerCount"></span><button class="viewer-close" id="btnCloseViewer" type="button" aria-label="关闭大图">✕</button></div>
+  <div class="viewer-stage" id="viewerStage">
+    <div class="viewer-track" id="viewerTrack"></div>
+    <button class="car-btn car-prev" id="viewerPrev" type="button" aria-label="上一个">‹</button>
+    <button class="car-btn car-next" id="viewerNext" type="button" aria-label="下一个">›</button>
+  </div>
+  <div class="car-dots viewer-dots" id="viewerDots"></div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -714,13 +777,18 @@ function setNickname(n){ if (n && currentUser) storeSet('media_nickname:' + curr
 var sb = null;
 var currentUser = null;    // 登录用户（null = 未登录，仅可浏览）
 var loadFailed = false;    // 信息流加载失败（显示重试）
-var posts = [];            // {id,nickname,title,media_url,media_type,created_at,likeCount,liked,comments:[]}
+var posts = [];            // {id,nickname,title,media_url,media_type,media_urls:[{url,type}],created_at,likeCount,liked,comments:[]}
 var sortMode = 'latest';   // latest | hot
 var typeFilter = 'all';    // all | image | video
 var keyword = '';
 var currentPostId = null;
-var pickedFile = null;
-var pickedUrl = null;
+var pickedFiles = [];      // 待发布媒体 [{file,url,type,uploaded}]，最多 9 个
+var publishing = false;
+var detailIndex = 0;       // 详情轮播当前下标
+var renderedDetailKey = '';
+var viewerPostId = null;
+var viewerMedia = [];
+var viewerIndex = 0;
 var profileCache = {};       // user_id -> {id,nickname,avatar_url,bio,created_at}（公开列）
 var myProfile = null;        // 当前登录用户的档案
 var profileEnsuredFor = null;
@@ -731,6 +799,8 @@ var pickedAvatarUrl = null;
 
 var heartSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 1 1 12 6.2a5 5 0 1 1 7.5 6.4Z"/></svg>';
 var commentSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.5 0-3-.4-4.2-1.1L3 20l1.1-5.3A8.5 8.5 0 1 1 21 11.5Z"/></svg>';
+var playSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z"/></svg>';
+var expandSvg = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
 
 function toast(msg){
   var t = $('toast'); t.textContent = msg; t.classList.add('show');
@@ -747,6 +817,22 @@ function timeAgo(iso){
 }
 function avatarText(nick){ return esc((nick || '匿').trim().charAt(0) || '匿'); }
 function findPost(id){ for (var i=0;i<posts.length;i++) if (String(posts[i].id) === String(id)) return posts[i]; return null; }
+/* 帖子媒体列表：优先 media_urls 数组，旧帖回退 media_url/media_type 单个 */
+function postMedia(p){
+  var arr = [];
+  var raw = p ? p.media_urls : null;
+  if (typeof raw === 'string') { try { raw = JSON.parse(raw); } catch(e){ raw = null; } }
+  if (Array.isArray(raw)) raw.forEach(function(m){
+    if (m && m.url) arr.push({url:m.url, type:m.type === 'video' ? 'video' : 'image'});
+  });
+  if (!arr.length && p && p.media_url)
+    arr.push({url:p.media_url, type:p.media_type === 'video' ? 'video' : 'image'});
+  return arr;
+}
+function pauseVideos(container){
+  if (!container) return;
+  container.querySelectorAll('video').forEach(function(v){ try { v.pause(); } catch(e){} });
+}
 /* 管理员判定走服务端：admin_stats() RPC 仅站长账号可执行，
    前端不写站长邮箱；登录后探一次，成功才显示「数据」入口。 */
 var adminAccess = false;
@@ -834,10 +920,140 @@ function fetchProfiles(userIds){
     }).catch(function(){});
 }
 
+/* ---------- 站内视图导航（history） ----------
+   详情 / 大图 / 主页 / 发布 / 登录 / 数据等站内视图打开时 pushState，
+   浏览器 / 手机返回键先逐层关掉站内视图回到信息流，
+   不会直接退回主站；只有点「回主站」链接才去主站。
+   关闭按钮 / 点遮罩 / Esc 与返回键走同一条路（history.back），
+   保证历史栈与界面状态始终一致；前进键可重新打开刚关掉的视图。 */
+var VIEW_OVERLAYS = {detail:'detailOverlay', publish:'publishOverlay', auth:'authOverlay',
+                     profile:'profileOverlay', data:'dataOverlay', viewer:'viewerOverlay'};
+var navEntries = [null];   // 下标 = 历史深度，0 = 信息流
+var navDepth = 0;
+var navEnabled = true;
+var viewZSeq = 80;
+function navTop(){ return navDepth > 0 ? navEntries[navDepth] : null; }
+function syncBodyOverflow(){
+  var any = false;
+  for (var k in VIEW_OVERLAYS) {
+    var el = $(VIEW_OVERLAYS[k]);
+    if (el && el.classList.contains('open')) any = true;
+  }
+  document.body.style.overflow = any ? 'hidden' : '';
+}
+function raiseView(view, depth){
+  var el = $(VIEW_OVERLAYS[view]);
+  if (!el) return;
+  if (typeof depth === 'number') el.style.zIndex = 80 + depth;
+  else if (navEnabled) el.style.zIndex = 80 + Math.max(navDepth, 1);
+  else el.style.zIndex = ++viewZSeq;
+}
+function navPush(entry){
+  if (!navEnabled) return;
+  try { history.pushState({ksDepth: navDepth + 1}, ''); }
+  catch(e){ navEnabled = false; return; }
+  navEntries.length = navDepth + 1;
+  navEntries.push(entry);
+  navDepth++;
+}
+function closeViewDirect(view){
+  if (view === 'detail') closeDetailDirect();
+  else if (view === 'publish') closePublishDirect();
+  else if (view === 'auth') closeAuthDirect();
+  else if (view === 'profile') closeUserProfileDirect();
+  else if (view === 'data') closeDataDirect();
+  else if (view === 'viewer') closeViewerDirect();
+}
+/* 界面上的关闭动作：栈顶就是该视图时走 history.back()，
+   由 popstate 统一关闭；否则直接关（兜底）。 */
+function navBack(view){
+  var top = navTop();
+  if (top && top.view === view) { history.back(); return; }
+  closeViewDirect(view);
+  syncBodyOverflow();
+}
+function openViewFromNav(entry, depth){
+  if (entry.view === 'detail') openDetail(entry.postId, entry.index || 0, true);
+  else if (entry.view === 'profile') openUserProfile(entry.userId, true);
+  else if (entry.view === 'auth') openAuth(entry.tab || 'password', true);
+  else if (entry.view === 'publish') openPublish(true);
+  else if (entry.view === 'data') openData(true);
+  else if (entry.view === 'viewer') openViewer(entry.postId, entry.index || 0, true);
+  raiseView(entry.view, depth);
+}
+/* 返回后恢复下层视图状态：详情 / 主页共用同一弹窗 DOM，
+   下层还有详情或主页时把它们的内容恢复出来（叠在当前视图之下）。 */
+function restoreNavState(){
+  var fd = null, fdDepth = 0, fp = null, fpDepth = 0;
+  for (var i = navDepth; i >= 1; i--) {
+    var en = navEntries[i];
+    if (!en) continue;
+    if (!fd && en.view === 'detail') { fd = en; fdDepth = i; }
+    if (!fp && en.view === 'profile') { fp = en; fpDepth = i; }
+  }
+  if (fd) {
+    currentPostId = fd.postId;
+    detailIndex = fd.index || 0;
+    if (!$('detailOverlay').classList.contains('open'))
+      $('detailOverlay').classList.add('open');
+    renderDetail(false);
+    raiseView('detail', fdDepth);
+  } else {
+    currentPostId = null;
+  }
+  if (fp) {
+    profileViewUserId = fp.userId;
+    if (!$('profileOverlay').classList.contains('open')) {
+      openUserProfile(fp.userId, true);
+      raiseView('profile', fpDepth);
+    }
+  } else {
+    profileViewUserId = null;
+  }
+}
+window.addEventListener('popstate', function(e){
+  var d = (e.state && typeof e.state.ksDepth === 'number') ? e.state.ksDepth : 0;
+  if (d === navDepth) return;
+  if (d < navDepth) {
+    for (var i = navDepth; i > d; i--) {
+      if (navEntries[i]) closeViewDirect(navEntries[i].view);
+    }
+    navDepth = d;
+    restoreNavState();
+  } else {
+    for (var j = navDepth + 1; j <= d; j++) {
+      if (navEntries[j]) openViewFromNav(navEntries[j], j);
+    }
+    navDepth = d;
+  }
+  syncBodyOverflow();
+});
+function navInit(){
+  try { history.replaceState({ksDepth: 0}, ''); }
+  catch(e){ navEnabled = false; }
+}
+/* 左右滑动切换（详情轮播 / 大图共用） */
+function bindSwipe(el, onSwipe){
+  var sx = 0, sy = 0, tracking = false;
+  el.addEventListener('touchstart', function(e){
+    if (e.touches.length !== 1) { tracking = false; return; }
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
+  }, {passive:true});
+  el.addEventListener('touchend', function(e){
+    if (!tracking) return;
+    tracking = false;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)) onSwipe(dx < 0 ? 1 : -1);
+  }, {passive:true});
+}
+
 /* ---------- 渲染信息流 ---------- */
 function visiblePosts(){
   var list = posts.slice();
-  if (typeFilter !== 'all') list = list.filter(function(p){ return p.media_type === typeFilter; });
+  if (typeFilter !== 'all') list = list.filter(function(p){
+    return postMedia(p).some(function(m){ return m.type === typeFilter; });
+  });
   if (keyword) {
     var k = keyword.toLowerCase();
     list = list.filter(function(p){ return (p.title||'').toLowerCase().indexOf(k) > -1 || (p.nickname||'').toLowerCase().indexOf(k) > -1; });
@@ -858,11 +1074,26 @@ function renderFeed(){
     $('empty').innerHTML = '<b>还没有分享，来发第一条</b>点击「发布」，分享你的照片或视频。<br><button class="btn-empty" id="btnEmptyPublish" type="button">发布第一条</button>';
   }
   $('feed').innerHTML = list.map(function(p){
-    var media = p.media_type === 'video'
-      ? '<video src="' + esc(p.media_url) + '" controls playsinline preload="metadata"></video><span class="badge-video">视频</span>'
-      : '<img src="' + esc(p.media_url) + '" alt="' + esc(p.title) + '" loading="lazy">';
+    var mediaArr = postMedia(p);
+    var media, mediaOpen = ' data-open="' + esc(p.id) + '"';
+    if (mediaArr.length <= 1) {
+      var only = mediaArr[0] || {url:p.media_url, type:p.media_type};
+      media = only.type === 'video'
+        ? '<video src="' + esc(only.url) + '" controls playsinline preload="metadata"></video><span class="badge-video">视频</span>'
+        : '<img src="' + esc(only.url) + '" alt="' + esc(p.title) + '" loading="lazy">';
+    } else {
+      var cols = (mediaArr.length === 2 || mediaArr.length === 4) ? 2 : 3;
+      mediaOpen = '';
+      media = '<div class="media-grid cols-' + cols + '">' + mediaArr.map(function(m, i){
+        var inner = m.type === 'video'
+          ? '<video src="' + esc(m.url) + '" muted playsinline preload="metadata"></video><span class="mg-play"><span>' + playSvg + '</span></span>'
+          : '<img src="' + esc(m.url) + '" alt="' + esc(p.title) + '" loading="lazy">';
+        return '<button class="mg-item" data-open="' + esc(p.id) + '" data-index="' + i +
+          '" type="button" aria-label="查看第 ' + (i + 1) + ' 个媒体">' + inner + '</button>';
+      }).join('') + '</div>';
+    }
     return '<article class="card" data-id="' + esc(p.id) + '">' +
-      '<div class="card-media" data-open="' + esc(p.id) + '">' + media + '</div>' +
+      '<div class="card-media"' + mediaOpen + '>' + media + '</div>' +
       '<div class="card-body">' +
         '<p class="card-title">' + esc(p.title) + '</p>' +
         '<div class="card-meta"><button class="author" data-author="' + esc(p.user_id || '') + '" type="button" aria-label="看作者主页">' +
@@ -899,16 +1130,18 @@ function loadRemote(){
   ]).then(function(res){
     if (res[0].error) throw res[0].error;
     var likes = res[1].data || [], comments = res[2].data || [];
+    var prevCurrent = currentPostId != null ? findPost(currentPostId) : null;
     posts = (res[0].data || []).map(function(p){
       var mine = likes.filter(function(l){ return l.post_id === p.id; });
       return {
         id:p.id, user_id:p.user_id || null, nickname:p.nickname, title:p.title, media_url:p.media_url,
-        media_type:p.media_type, created_at:p.created_at,
+        media_type:p.media_type, media_urls:postMedia(p), created_at:p.created_at,
         likeCount:mine.length,
         liked:!!currentUser && mine.some(function(l){ return l.client_id === currentUser.id; }),
         comments:comments.filter(function(c){ return c.post_id === p.id; })
       };
     });
+    if (prevCurrent && !findPost(prevCurrent.id)) posts.push(prevCurrent);
     loadFailed = false;
     setLive('已连接 · 新帖、点赞、评论实时更新', false);
     renderFeed();
@@ -947,24 +1180,104 @@ function toggleLike(id){
 }
 
 /* ---------- 详情与评论 ---------- */
-function openDetail(id){
+function openDetail(id, index, fromNav){
+  var top = navTop();
+  var alreadyTop = $('detailOverlay').classList.contains('open') &&
+    String(currentPostId) === String(id) && top && top.view === 'detail';
   currentPostId = id;
-  trackEvent('post_view', id);
-  renderDetail(true);
+  detailIndex = (typeof index === 'number' && index > 0) ? index : 0;
+  if (!alreadyTop) trackEvent('post_view', id);
+  renderDetail(true, true);
   $('detailOverlay').classList.add('open');
-  document.body.style.overflow = 'hidden';
+  if (!fromNav && !alreadyTop) navPush({view:'detail', postId:id, index:detailIndex});
+  else if (top && top.view === 'detail') { top.postId = id; top.index = detailIndex; }
+  raiseView('detail');
+  syncBodyOverflow();
 }
-function closeDetail(){
-  currentPostId = null;
+function closeDetailDirect(){
   $('detailOverlay').classList.remove('open');
+  pauseVideos($('detailMedia'));
   $('detailMedia').innerHTML = '';
-  document.body.style.overflow = '';
+  renderedDetailKey = '';
+  syncBodyOverflow();
 }
-function renderDetail(resetScroll){
+function closeDetail(){ navBack('detail'); }
+function buildDetailMedia(p, media){
+  var slides = media.map(function(m, i){
+    return '<div class="carousel-slide">' + (m.type === 'video'
+      ? '<video src="' + esc(m.url) + '" controls playsinline preload="metadata"></video>'
+      : '<img src="' + esc(m.url) + '" alt="' + esc(p.title) + '（第 ' + (i + 1) + ' 张）" data-viewer-index="' + i + '">') +
+      '</div>';
+  }).join('');
+  var html = '<div class="carousel-track" id="detailTrack">' + slides + '</div>';
+  if (media.length > 1) {
+    html += '<span class="car-count" id="detailCarCount"></span>' +
+      '<button class="car-btn car-prev" id="detailPrev" type="button" aria-label="上一个">‹</button>' +
+      '<button class="car-btn car-next" id="detailNext" type="button" aria-label="下一个">›</button>';
+  }
+  html += '<button class="car-expand" id="detailExpand" type="button" aria-label="查看大图">' + expandSvg + '</button>';
+  if (media.length > 1) {
+    html += '<div class="car-dots" id="detailDots">' + media.map(function(m, i){
+      return '<button type="button" data-dot="' + i + '" aria-label="第 ' + (i + 1) + ' 个"></button>';
+    }).join('') + '</div>';
+  }
+  $('detailMedia').innerHTML = html;
+  var prev = $('detailPrev'), next = $('detailNext');
+  if (prev) prev.addEventListener('click', function(){ goDetailSlide(detailIndex - 1); });
+  if (next) next.addEventListener('click', function(){ goDetailSlide(detailIndex + 1); });
+  $('detailExpand').addEventListener('click', function(){ openViewer(currentPostId, detailIndex); });
+  var dots = $('detailDots');
+  if (dots) dots.addEventListener('click', function(e){
+    var b = e.target.closest('[data-dot]');
+    if (b) goDetailSlide(parseInt(b.getAttribute('data-dot'), 10));
+  });
+  $('detailMedia').querySelectorAll('[data-viewer-index]').forEach(function(img){
+    img.addEventListener('click', function(){
+      openViewer(currentPostId, parseInt(img.getAttribute('data-viewer-index'), 10));
+    });
+  });
+}
+function updateDetailCarousel(autoplay){
+  var track = $('detailTrack');
+  if (!track) return;
+  var total = track.children.length;
+  detailIndex = Math.max(0, Math.min(detailIndex, total - 1));
+  track.style.transform = 'translateX(-' + (detailIndex * 100) + '%)';
+  var count = $('detailCarCount');
+  if (count) count.textContent = (detailIndex + 1) + ' / ' + total;
+  var prev = $('detailPrev'), next = $('detailNext');
+  if (prev) prev.hidden = detailIndex <= 0;
+  if (next) next.hidden = detailIndex >= total - 1;
+  var dots = $('detailDots');
+  if (dots) Array.prototype.forEach.call(dots.children, function(d, i){
+    d.classList.toggle('on', i === detailIndex);
+  });
+  Array.prototype.forEach.call(track.children, function(slide, i){
+    var v = slide.querySelector('video');
+    if (!v) return;
+    if (i !== detailIndex) { try { v.pause(); } catch(e){} }
+    else if (autoplay) { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); }
+  });
+  var top = navTop();
+  if (top && top.view === 'detail' && String(top.postId) === String(currentPostId))
+    top.index = detailIndex;
+}
+function goDetailSlide(i){
+  var track = $('detailTrack');
+  if (!track) return;
+  detailIndex = Math.max(0, Math.min(i, track.children.length - 1));
+  updateDetailCarousel(true);
+}
+function renderDetail(resetScroll, autoplay){
   var p = findPost(currentPostId); if (!p) return;
-  $('detailMedia').innerHTML = p.media_type === 'video'
-    ? '<video src="' + esc(p.media_url) + '" controls playsinline autoplay></video>'
-    : '<img src="' + esc(p.media_url) + '" alt="' + esc(p.title) + '">';
+  var media = postMedia(p);
+  detailIndex = Math.max(0, Math.min(detailIndex, media.length - 1));
+  var key = p.id + '|' + media.map(function(m){ return m.url; }).join(',');
+  if (key !== renderedDetailKey) {
+    buildDetailMedia(p, media);
+    renderedDetailKey = key;
+  }
+  updateDetailCarousel(autoplay);
   $('detailTitle').textContent = p.title;
   var prof = p.user_id && profileCache[p.user_id];
   if (prof && prof.avatar_url) $('detailAvatar').innerHTML = '<img src="' + esc(prof.avatar_url) + '" alt="">';
@@ -987,6 +1300,63 @@ function renderDetail(resetScroll){
   }).join('') : '<div class="no-comment">还没有评论，来抢沙发。</div>';
   if (resetScroll) $('detailScroll').scrollTop = 0;
 }
+
+/* ---------- 大图查看（左右切换，视频可播放） ---------- */
+function openViewer(postId, index, fromNav){
+  var p = findPost(postId);
+  if (!p) return;
+  var wasOpen = $('viewerOverlay').classList.contains('open');
+  viewerPostId = postId;
+  viewerMedia = postMedia(p);
+  viewerIndex = Math.max(0, Math.min(index || 0, viewerMedia.length - 1));
+  $('viewerTrack').innerHTML = viewerMedia.map(function(m, i){
+    return '<div class="viewer-slide">' + (m.type === 'video'
+      ? '<video src="' + esc(m.url) + '" controls playsinline preload="metadata"></video>'
+      : '<img src="' + esc(m.url) + '" alt="' + esc(p.title) + '（第 ' + (i + 1) + ' 张）">') +
+      '</div>';
+  }).join('');
+  $('viewerDots').innerHTML = viewerMedia.length > 1 ? viewerMedia.map(function(m, i){
+    return '<button type="button" data-vdot="' + i + '" aria-label="第 ' + (i + 1) + ' 个"></button>';
+  }).join('') : '';
+  pauseVideos($('detailMedia'));
+  $('viewerOverlay').classList.add('open');
+  if (!fromNav && !wasOpen) navPush({view:'viewer', postId:postId, index:viewerIndex});
+  raiseView('viewer');
+  syncBodyOverflow();
+  updateViewer(true);
+}
+function updateViewer(autoplay){
+  var total = viewerMedia.length;
+  if (!total) return;
+  viewerIndex = Math.max(0, Math.min(viewerIndex, total - 1));
+  $('viewerTrack').style.transform = 'translateX(-' + (viewerIndex * 100) + '%)';
+  $('viewerCount').textContent = total > 1 ? (viewerIndex + 1) + ' / ' + total : '';
+  $('viewerPrev').hidden = viewerIndex <= 0;
+  $('viewerNext').hidden = viewerIndex >= total - 1;
+  Array.prototype.forEach.call($('viewerDots').children, function(d, i){
+    d.classList.toggle('on', i === viewerIndex);
+  });
+  Array.prototype.forEach.call($('viewerTrack').children, function(slide, i){
+    var v = slide.querySelector('video');
+    if (!v) return;
+    if (i !== viewerIndex) { try { v.pause(); } catch(e){} }
+    else if (autoplay) { var pr = v.play(); if (pr && pr.catch) pr.catch(function(){}); }
+  });
+  var top = navTop();
+  if (top && top.view === 'viewer') top.index = viewerIndex;
+}
+function goViewerSlide(i){
+  viewerIndex = Math.max(0, Math.min(i, viewerMedia.length - 1));
+  updateViewer(true);
+}
+function closeViewerDirect(){
+  $('viewerOverlay').classList.remove('open');
+  pauseVideos($('viewerTrack'));
+  $('viewerTrack').innerHTML = '';
+  viewerMedia = [];
+  syncBodyOverflow();
+}
+function closeViewer(){ navBack('viewer'); }
 function ensureNickname(){ return getNickname() || emailPrefix() || '同学'; }
 function sendComment(){
   if (!requireLogin('评论')) return;
@@ -1007,61 +1377,126 @@ function sendComment(){
 }
 
 /* ---------- 发布 ---------- */
-function openPublish(){
-  if (!requireLogin('发布')) return;
+function openPublish(fromNav){
+  if (!fromNav && !requireLogin('发布')) return;
+  if (fromNav && !currentUser) return;
+  var wasOpen = $('publishOverlay').classList.contains('open');
   $('pubNickname').value = getNickname();
   $('publishStatus').textContent = '';
   $('publishOverlay').classList.add('open');
-  document.body.style.overflow = 'hidden';
+  if (!fromNav && !wasOpen) navPush({view:'publish'});
+  raiseView('publish');
+  syncBodyOverflow();
 }
-function closePublish(){
+function closePublishDirect(){
   $('publishOverlay').classList.remove('open');
-  document.body.style.overflow = '';
+  syncBodyOverflow();
+}
+function closePublish(){ navBack('publish'); }
+function renderPicked(){
+  var grid = $('pickGrid'), hint = $('pickHint');
+  if (!pickedFiles.length) {
+    grid.hidden = true; grid.innerHTML = '';
+    hint.hidden = true;
+    $('dropZone').hidden = false;
+  } else {
+    $('dropZone').hidden = true;
+    grid.hidden = false;
+    hint.hidden = false;
+    hint.textContent = '已选 ' + pickedFiles.length + ' / 9 个，可继续添加，发布时按顺序上传；点 ✕ 可移除。';
+    grid.innerHTML = pickedFiles.map(function(it, i){
+      return '<div class="pick-item">' +
+        (it.type === 'video'
+          ? '<video src="' + it.url + '" muted playsinline preload="metadata"></video><span class="pick-type">视频</span>'
+          : '<img src="' + it.url + '" alt="预览 ' + (i + 1) + '">') +
+        '<span class="pick-no">' + (i + 1) + '</span>' +
+        '<button class="pick-x" data-remove-pick="' + i + '" type="button" aria-label="移除第 ' + (i + 1) + ' 个">✕</button></div>';
+    }).join('') + (pickedFiles.length < 9
+      ? '<button class="pick-add" id="btnAddMore" type="button"><span class="pick-add-plus">＋</span>添加</button>'
+      : '');
+  }
+  $('btnDoPublish').textContent = pickedFiles.length > 1
+    ? '发布（' + pickedFiles.length + ' 个）' : '发布';
 }
 function clearPicked(){
-  pickedFile = null;
-  if (pickedUrl) { URL.revokeObjectURL(pickedUrl); pickedUrl = null; }
+  pickedFiles.forEach(function(it){ URL.revokeObjectURL(it.url); });
+  pickedFiles = [];
   $('fileInput').value = '';
-  $('previewBox').hidden = true;
-  $('previewMedia').innerHTML = '';
-  $('dropZone').hidden = false;
+  renderPicked();
 }
-function onPickFile(file){
-  if (!file) return;
-  var isImage = file.type.indexOf('image/') === 0;
-  var isVideo = file.type.indexOf('video/') === 0;
-  if (!isImage && !isVideo) { toast('只能发图片或视频文件'); return; }
-  if (file.size > 50 * 1024 * 1024) { toast('文件超过 50MB，换个小一点的'); return; }
-  pickedFile = file;
-  if (pickedUrl) URL.revokeObjectURL(pickedUrl);
-  pickedUrl = URL.createObjectURL(file);
-  $('previewMedia').innerHTML = isVideo
-    ? '<video src="' + pickedUrl + '" controls playsinline></video>'
-    : '<img src="' + pickedUrl + '" alt="预览">';
-  $('previewBox').hidden = false;
-  $('dropZone').hidden = true;
+function onPickFiles(files){
+  if (publishing) return;
+  var list = Array.prototype.slice.call(files || []);
+  if (!list.length) return;
+  var skipped = 0, overflow = 0;
+  list.forEach(function(file){
+    if (pickedFiles.length >= 9) { overflow++; return; }
+    var isImage = file.type.indexOf('image/') === 0;
+    var isVideo = file.type.indexOf('video/') === 0;
+    if (!isImage && !isVideo) { skipped++; return; }
+    if (file.size > 50 * 1024 * 1024) { skipped++; return; }
+    pickedFiles.push({file:file, url:URL.createObjectURL(file),
+                      type:isVideo ? 'video' : 'image', uploaded:null});
+  });
+  if (overflow) toast('最多选 9 个，已保留前 9 个');
+  else if (skipped) toast(skipped + ' 个文件不符合要求（仅图片 / 视频且单个不超过 50MB），已跳过');
+  renderPicked();
 }
 function doPublish(){
-  if (!currentUser) { closePublish(); requireLogin('发布'); return; }
+  if (publishing) return;
+  if (!currentUser) {
+    closePublishDirect();
+    var top = navTop();
+    if (top && top.view === 'publish') {
+      navEntries.length = navDepth;
+      navDepth--;
+      try { history.replaceState({ksDepth: navDepth}, ''); } catch(e){}
+    }
+    requireLogin('发布');
+    return;
+  }
   var nick = $('pubNickname').value.trim();
   var title = $('pubTitle').value.trim();
   var status = $('publishStatus');
   if (!nick) { status.textContent = '先起个昵称吧'; $('pubNickname').focus(); return; }
   if (!title) { status.textContent = '给内容起个标题吧'; $('pubTitle').focus(); return; }
-  if (!pickedFile) { status.textContent = '先选一张照片或一段视频'; return; }
+  if (!pickedFiles.length) { status.textContent = '先选照片或视频（可多选，最多 9 个）'; return; }
   setNickname(nick);
-  var mediaType = pickedFile.type.indexOf('video/') === 0 ? 'video' : 'image';
   var btn = $('btnDoPublish');
-
-  btn.disabled = true; status.textContent = '正在上传…';
-  var ext = (pickedFile.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g,'');
-  var path = Date.now() + '-' + Math.random().toString(36).slice(2,8) + '.' + ext;
-  sb.storage.from(CONFIG.BUCKET).upload(path, pickedFile, {cacheControl:'3600'}).then(function(up){
-    if (up.error) throw up.error;
-    var url = sb.storage.from(CONFIG.BUCKET).getPublicUrl(path).data.publicUrl;
+  publishing = true;
+  btn.disabled = true;
+  var total = pickedFiles.length;
+  function uploadOne(i){
+    if (i >= total) return Promise.resolve();
+    var it = pickedFiles[i];
+    status.textContent = '正在上传 ' + (i + 1) + ' / ' + total + '…';
+    if (it.uploaded) return uploadOne(i + 1);
+    var ext = (it.file.name.split('.').pop() || 'bin').toLowerCase().replace(/[^a-z0-9]/g,'') || 'bin';
+    var path = Date.now() + '-' + i + '-' + Math.random().toString(36).slice(2,8) + '.' + ext;
+    return sb.storage.from(CONFIG.BUCKET).upload(path, it.file, {cacheControl:'3600'}).then(function(up){
+      if (up.error) throw up.error;
+      it.uploaded = {url: sb.storage.from(CONFIG.BUCKET).getPublicUrl(path).data.publicUrl, type: it.type};
+      return uploadOne(i + 1);
+    });
+  }
+  uploadOne(0).then(function(){
+    var mediaUrls = pickedFiles.map(function(it){ return it.uploaded; });
     status.textContent = '上传完成，正在发布…';
-    return sb.from('posts').insert({user_id:currentUser.id, nickname:nick, title:title, media_url:url, media_type:mediaType})
-      .select('id').single();
+    var row = {user_id:currentUser.id, nickname:nick, title:title,
+               media_url:mediaUrls[0].url, media_type:mediaUrls[0].type,
+               media_urls:mediaUrls};
+    return sb.from('posts').insert(row).select('id').single().then(function(r){
+      if (r.error && /media_urls/i.test(r.error.message || '')) {
+        /* 兼容尚未加 media_urls 列的旧表：先保封面发布成功 */
+        delete row.media_urls;
+        return sb.from('posts').insert(row).select('id').single().then(function(r2){
+          if (r2.error) throw r2.error;
+          r2._coverOnly = true;
+          return r2;
+        });
+      }
+      return r;
+    });
   }).then(function(r){
     if (r && r.error) throw r.error;
     trackEvent('post_create', r && r.data ? r.data.id : null);
@@ -1071,13 +1506,17 @@ function doPublish(){
       sb.from('profiles').update({nickname:nick}).eq('id', currentUser.id).then(function(){}, function(){});
       renderAuthArea();
     }
-    $('pubTitle').value = ''; clearPicked();
+    $('pubTitle').value = '';
+    publishing = false;
+    clearPicked();
     sortMode = 'latest'; syncSortTabs();
-    closePublish(); toast('发布成功');
+    closePublish();
+    toast(r && r._coverOnly ? '发布成功（当前仅保存了封面）' : '发布成功');
     scheduleRefetch();
     window.scrollTo({top:0, behavior:'smooth'});
   }).catch(function(err){
-    status.textContent = '发布失败：' + (err && err.message ? err.message : '请检查网络和后端配置');
+    publishing = false;
+    status.textContent = '发布失败：' + (err && err.message ? err.message : '请检查网络和后端配置') + '（已上传的不会重复传，可直接重试）';
   }).then(function(){ btn.disabled = false; });
 }
 
@@ -1103,9 +1542,11 @@ $('feed').addEventListener('click', function(e){
   if (authorBtn) { openUserProfile(authorBtn.getAttribute('data-author')); return; }
   var likeBtn = e.target.closest('[data-like]');
   if (likeBtn) { toggleLike(likeBtn.getAttribute('data-like')); return; }
-  if (e.target.tagName === 'VIDEO') return; // 视频在卡片内直接播，不弹详情
   var opener = e.target.closest('[data-open]');
-  if (opener) openDetail(opener.getAttribute('data-open'));
+  if (!opener) return;
+  if (e.target.tagName === 'VIDEO' && !opener.hasAttribute('data-index')) return; // 单视频在卡片内直接播
+  openDetail(opener.getAttribute('data-open'),
+             parseInt(opener.getAttribute('data-index') || '0', 10));
 });
 $('detailAuthor').addEventListener('click', function(){ openUserProfile(this.getAttribute('data-author')); });
 $('commentList').addEventListener('click', function(e){
@@ -1118,18 +1559,50 @@ $('detailClose').addEventListener('click', closeDetail);
 $('btnSendComment').addEventListener('click', sendComment);
 $('commentInput').addEventListener('keydown', function(e){ if (e.key === 'Enter') sendComment(); });
 
-$('fabPublish').addEventListener('click', openPublish);
-$('btnPublishTop').addEventListener('click', openPublish);
+$('fabPublish').addEventListener('click', function(){ openPublish(); });
+$('btnPublishTop').addEventListener('click', function(){ openPublish(); });
 $('btnDoPublish').addEventListener('click', doPublish);
 $('dropZone').addEventListener('click', function(){ $('fileInput').click(); });
-$('fileInput').addEventListener('change', function(e){ onPickFile(e.target.files[0]); });
-$('btnRemoveFile').addEventListener('click', clearPicked);
-['dragover','dragleave','drop'].forEach(function(ev){
-  $('dropZone').addEventListener(ev, function(e){
-    e.preventDefault();
-    if (ev === 'drop' && e.dataTransfer.files.length) onPickFile(e.dataTransfer.files[0]);
+$('fileInput').addEventListener('change', function(e){
+  onPickFiles(e.target.files);
+  e.target.value = '';
+});
+$('pickGrid').addEventListener('click', function(e){
+  var rm = e.target.closest('[data-remove-pick]');
+  if (rm) {
+    if (publishing) return;
+    var idx = parseInt(rm.getAttribute('data-remove-pick'), 10);
+    if (pickedFiles[idx]) URL.revokeObjectURL(pickedFiles[idx].url);
+    pickedFiles.splice(idx, 1);
+    renderPicked();
+    return;
+  }
+  if (e.target.closest('#btnAddMore')) $('fileInput').click();
+});
+['dropZone', 'pickGrid'].forEach(function(id){
+  ['dragover','dragleave','drop'].forEach(function(ev){
+    $(id).addEventListener(ev, function(e){
+      e.preventDefault();
+      if (ev === 'drop' && e.dataTransfer.files.length) onPickFiles(e.dataTransfer.files);
+    });
   });
 });
+/* 大图查看器绑定 + 左右滑动 */
+$('btnCloseViewer').addEventListener('click', closeViewer);
+$('viewerPrev').addEventListener('click', function(){ goViewerSlide(viewerIndex - 1); });
+$('viewerNext').addEventListener('click', function(){ goViewerSlide(viewerIndex + 1); });
+$('viewerDots').addEventListener('click', function(e){
+  var b = e.target.closest('[data-vdot]');
+  if (b) goViewerSlide(parseInt(b.getAttribute('data-vdot'), 10));
+});
+$('viewerStage').addEventListener('click', function(e){
+  if (e.target.classList && e.target.classList.contains('viewer-slide')) closeViewer();
+});
+bindSwipe($('detailMedia'), function(dir){
+  var top = navTop();
+  if (top && top.view === 'detail') goDetailSlide(detailIndex + dir);
+});
+bindSwipe($('viewerStage'), function(dir){ goViewerSlide(viewerIndex + dir); });
 document.querySelectorAll('[data-close]').forEach(function(b){
   b.addEventListener('click', function(){
     if (b.getAttribute('data-close') === 'publishOverlay') closePublish();
@@ -1138,7 +1611,21 @@ document.querySelectorAll('[data-close]').forEach(function(b){
 $('publishOverlay').addEventListener('click', function(e){ if (e.target === this) closePublish(); });
 $('detailOverlay').addEventListener('click', function(e){ if (e.target === this) closeDetail(); });
 document.addEventListener('keydown', function(e){
-  if (e.key === 'Escape') { closePublish(); closeAuth(); closeUserProfile(); closeData(); if (currentPostId != null) closeDetail(); }
+  if (e.key === 'Escape') {
+    if (navDepth > 0) history.back();
+    else {
+      closeViewerDirect(); closeDetailDirect(); closePublishDirect();
+      closeAuthDirect(); closeUserProfileDirect(); closeDataDirect();
+      syncBodyOverflow();
+    }
+    return;
+  }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    var dir = e.key === 'ArrowLeft' ? -1 : 1;
+    if ($('viewerOverlay').classList.contains('open')) goViewerSlide(viewerIndex + dir);
+    else if ($('detailOverlay').classList.contains('open') && navTop() && navTop().view === 'detail')
+      goDetailSlide(detailIndex + dir);
+  }
 });
 
 /* ---------- 登录 / 注册（Supabase Auth，邮箱） ---------- */
@@ -1176,16 +1663,24 @@ function switchAuthTab(tab){
     $('forgotEmail').value = $('loginEmail').value.trim();
   authStatus('');
 }
-function openAuth(tab){
+function openAuth(tab, fromNav){
+  var wasOpen = $('authOverlay').classList.contains('open');
   switchAuthTab(tab || 'password');
+  pauseVideos($('detailMedia'));
   $('authOverlay').classList.add('open');
-  document.body.style.overflow = 'hidden';
+  if (!fromNav && !wasOpen) navPush({view:'auth', tab:tab || 'password'});
+  else {
+    var top = navTop();
+    if (top && top.view === 'auth') top.tab = tab || 'password';
+  }
+  raiseView('auth');
+  syncBodyOverflow();
 }
-function closeAuth(){
+function closeAuthDirect(){
   $('authOverlay').classList.remove('open');
-  if (!$('detailOverlay').classList.contains('open') &&
-      !$('publishOverlay').classList.contains('open')) document.body.style.overflow = '';
+  syncBodyOverflow();
 }
+function closeAuth(){ navBack('auth'); }
 function requireLogin(action){
   if (currentUser) return true;
   toast('登录后才能' + action + '，先登录一下吧');
@@ -1337,15 +1832,21 @@ $('empty').addEventListener('click', function(e){
 });
 
 /* ---------- 用户主页与个人资料 ---------- */
-function openUserProfile(userId){
+function openUserProfile(userId, fromNav){
   if (!userId) { toast('这位作者还没有主页'); return; }
+  var top = navTop();
+  var sameTop = $('profileOverlay').classList.contains('open') &&
+    top && top.view === 'profile' && String(top.userId) === String(userId);
   profileViewUserId = userId;
   pickedAvatarFile = null;
   if (pickedAvatarUrl) { URL.revokeObjectURL(pickedAvatarUrl); pickedAvatarUrl = null; }
   $('profileTitle').textContent = (currentUser && currentUser.id === userId) ? '我的主页' : '用户主页';
   $('profileBody').innerHTML = '<div class="data-loading">正在加载…</div>';
+  pauseVideos($('detailMedia'));
   $('profileOverlay').classList.add('open');
-  document.body.style.overflow = 'hidden';
+  if (!fromNav && !sameTop) navPush({view:'profile', userId:userId});
+  raiseView('profile');
+  syncBodyOverflow();
   Promise.all([
     sb.from('profiles').select('id,nickname,avatar_url,bio,created_at').eq('id', userId).maybeSingle(),
     sb.from('posts').select('*').eq('user_id', userId).order('created_at', {ascending:false}),
@@ -1408,12 +1909,18 @@ function renderUserProfile(prof, userPosts, likeTotal, commentCount, likeByPost)
   html += '<div class="profile-posts"><h3>' + (isMe ? '我的帖子' : '他的帖子') + '（' + userPosts.length + '）</h3>';
   if (!userPosts.length) html += '<div class="profile-empty">还没有发过帖子。</div>';
   else html += userPosts.map(function(p){
-    var thumb = p.media_type === 'video'
+    var pMedia = postMedia(p);
+    var cover = pMedia[0] || {url:p.media_url, type:p.media_type};
+    var thumb = cover.type === 'video'
       ? '<span class="thumb thumb-v">视频</span>'
-      : '<img class="thumb" src="' + esc(p.media_url) + '" alt="" loading="lazy">';
+      : '<img class="thumb" src="' + esc(cover.url) + '" alt="" loading="lazy">';
+    if (pMedia.length > 1)
+      thumb = '<span class="thumb-wrap">' + thumb +
+        '<span class="thumb-count">' + pMedia.length + '</span></span>';
     return '<button class="profile-post" data-profile-post="' + esc(p.id) + '" type="button">' + thumb +
       '<span class="pp-main"><span class="pp-title">' + esc(p.title) + '</span>' +
-      '<span class="pp-meta" style="display:block">' + timeAgo(p.created_at) + ' · ♥ ' + (likeByPost[p.id] || 0) + '</span></span></button>';
+      '<span class="pp-meta" style="display:block">' + timeAgo(p.created_at) + ' · ♥ ' + (likeByPost[p.id] || 0) +
+      (pMedia.length > 1 ? ' · ' + pMedia.length + ' 个媒体' : '') + '</span></span></button>';
   }).join('');
   html += '</div>';
   $('profileBody').innerHTML = html;
@@ -1426,12 +1933,11 @@ function renderUserProfile(prof, userPosts, likeTotal, commentCount, likeByPost)
       userPosts.forEach(function(p){ if (String(p.id) === String(pid)) raw = p; });
       if (!existing && raw) {
         posts.push({id:raw.id, user_id:raw.user_id, nickname:raw.nickname, title:raw.title,
-          media_url:raw.media_url, media_type:raw.media_type, created_at:raw.created_at,
+          media_url:raw.media_url, media_type:raw.media_type, media_urls:postMedia(raw), created_at:raw.created_at,
           likeCount:likeByPost[raw.id] || 0, liked:false, comments:[]});
         scheduleRefetch();
       }
-      closeUserProfile();
-      openDetail(pid);
+      openDetail(pid); // 详情叠在主页之上，返回先回主页，再回信息流
     });
   });
   if (isMe) {
@@ -1525,25 +2031,25 @@ function saveProfile(){
     status.textContent = '保存失败：' + (err && err.message ? err.message : '请检查网络');
   }).then(function(){ var b = $('btnSaveProfile'); if (b) b.disabled = false; });
 }
-function closeUserProfile(){
-  if (!$('profileOverlay').classList.contains('open')) return;
-  profileViewUserId = null;
+function closeUserProfileDirect(){
   $('profileOverlay').classList.remove('open');
-  if (!$('detailOverlay').classList.contains('open') &&
-      !$('publishOverlay').classList.contains('open') &&
-      !$('authOverlay').classList.contains('open') &&
-      !$('dataOverlay').classList.contains('open')) document.body.style.overflow = '';
+  profileViewUserId = null;
+  syncBodyOverflow();
 }
+function closeUserProfile(){ navBack('profile'); }
 $('btnCloseProfile').addEventListener('click', closeUserProfile);
 $('profileOverlay').addEventListener('click', function(e){ if (e.target === this) closeUserProfile(); });
 
 /* ---------- 数据后台（仅站长） ---------- */
 function startOfDay(d){ var x = new Date(d); x.setHours(0,0,0,0); return x; }
-function openData(){
+function openData(fromNav){
   if (!isAdmin()) return;
+  var wasOpen = $('dataOverlay').classList.contains('open');
   $('dataBody').innerHTML = '<div class="data-loading">正在统计…</div>';
   $('dataOverlay').classList.add('open');
-  document.body.style.overflow = 'hidden';
+  if (!fromNav && !wasOpen) navPush({view:'data'});
+  raiseView('data');
+  syncBodyOverflow();
   // profiles（含 email/last_seen_at）与近 30 天 events 改走 RPC admin_stats()
   // （仅站长邮箱可执行）；posts/comments/likes 仍直查，统计逻辑不变。
   Promise.all([
@@ -1946,19 +2452,19 @@ function renderData(profiles, allPosts, allComments, allLikes, events){
     renderUserList();
   });
   var refreshBtn = $('btnRefreshData');
-  if (refreshBtn) refreshBtn.addEventListener('click', openData);
+  if (refreshBtn) refreshBtn.addEventListener('click', function(){ openData(); });
 }
-function closeData(){
-  if (!$('dataOverlay').classList.contains('open')) return;
+function closeDataDirect(){
   $('dataOverlay').classList.remove('open');
-  if (!$('detailOverlay').classList.contains('open') &&
-      !$('profileOverlay').classList.contains('open')) document.body.style.overflow = '';
+  syncBodyOverflow();
 }
-$('btnOpenData').addEventListener('click', openData);
+function closeData(){ navBack('data'); }
+$('btnOpenData').addEventListener('click', function(){ openData(); });
 $('btnCloseData').addEventListener('click', closeData);
 $('dataOverlay').addEventListener('click', function(e){ if (e.target === this) closeData(); });
 
 /* ---------- 启动 ---------- */
+navInit();
 renderAuthArea();
 var hashParams = new URLSearchParams((location.hash || '').replace(/^#/, ''));
 var hashError = hashParams.get('error_description') || hashParams.get('error_code') || '';
