@@ -671,6 +671,29 @@ footer{max-width:var(--shell);padding-left:var(--gutter);padding-right:var(--gut
   .carousel-slide img,.carousel-slide video{max-height:64dvh}
 }
 </style>
+
+<style>
+@media screen{
+:where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:3px solid #2580ed!important;outline-offset:3px;box-shadow:0 0 0 3px white!important}
+:where(button,a,label,select){touch-action:manipulation}
+:where(h2,h3,[id]):target{scroll-margin-top:88px}
+@media(max-width:680px){
+body input:not([type=range],[type=checkbox],[type=radio],[type=file],[type=color]),body textarea,body select{font-size:16px!important}
+:where(button,select,input[type=search]){min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){
+html,body{scroll-behavior:auto!important}
+*,*::before,*::after{transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+}
+</style>
+<script>
+function catalogMatch(query,text){
+ const norm=value=>String(value).normalize('NFKC').toLowerCase().replace(/\s+/g,'');
+ const source=norm(text);
+ return query.trim().split(/\s+/).every(term=>source.includes(norm(term)));
+}
+</script>
 </head>
 <body>
 
@@ -688,7 +711,7 @@ footer{max-width:var(--shell);padding-left:var(--gutter);padding-right:var(--gut
 <section class="hero">
   <h1>分享你的<em>校园瞬间</em></h1>
   <p>照片、视频随手发，一次最多 9 个可混合发，点赞评论实时互动。浏览免登录，登录后即可发布与互动。</p>
-  <div class="live-dot" id="liveDot"><i></i><span id="liveText">正在连接…</span></div>
+  <div class="live-dot" id="liveDot"><i></i><span id="liveText" role="status">正在连接…</span></div>
 </section>
 
 <button class="composer" id="composerEntry" type="button" aria-label="发布照片或视频">
@@ -1253,7 +1276,7 @@ function visiblePosts(){
   });
   if (keyword) {
     var k = keyword.toLowerCase();
-    list = list.filter(function(p){ return (p.title||'').toLowerCase().indexOf(k) > -1 || (p.nickname||'').toLowerCase().indexOf(k) > -1; });
+    list = list.filter(function(p){ return catalogMatch(k,[p.title,p.nickname].join(' ')); });
   }
   if (sortMode === 'hot') list.sort(function(a,b){ return (b.likeCount + b.comments.length*2) - (a.likeCount + a.comments.length*2); });
   else list.sort(function(a,b){ return new Date(b.created_at) - new Date(a.created_at); });
@@ -1319,6 +1342,12 @@ function showLoadError(){
   $('empty').innerHTML = '<b>连接不上服务器</b>可能是网络问题，检查网络后重试。' +
     '<br><button class="btn-retry" id="btnRetry" type="button">重新加载</button>';
   setLive('连接失败 · 检查网络后重试', true);
+}
+function startFeed(){
+ const timer=setTimeout(function(){
+   if(!$('loading').hidden&&!posts.length)showLoadError();
+ },12000);
+ loadRemote().catch(showLoadError).finally(()=>clearTimeout(timer));
 }
 function loadRemote(){
   return Promise.all([
@@ -2022,12 +2051,13 @@ $('empty').addEventListener('click', function(e){
     });
     renderFeed(); return;
   }
-  if (e.target.id !== 'btnRetry' || !sb) return;
+  if (e.target.id !== 'btnRetry') return;
+  if (!sb) { location.reload(); return; }
   loadFailed = false;
   $('empty').hidden = true;
   $('loading').hidden = false;
   setLive('正在连接…', false);
-  loadRemote().catch(showLoadError);
+  startFeed();
 });
 
 /* ---------- 用户主页与个人资料 ---------- */
@@ -2709,7 +2739,7 @@ if (window.supabase && window.supabase.createClient) {
     if ((currentUser && currentUser.id) !== was) scheduleRefetch();
   });
   subscribeRealtime();
-  loadRemote().catch(showLoadError);
+  startFeed();
 } else {
   showLoadError();
 }
